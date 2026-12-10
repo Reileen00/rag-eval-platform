@@ -1,0 +1,61 @@
+# Full benchmark on SQuAD v1.1 dev: 10,570 questions, 2,067 passages, 48 Wikipedia articles.
+# Every experiment retrieves from the WHOLE dev corpus; the question's own source paragraph
+# (and, for sub-paragraph chunking, the chunk containing the answer) is the only relevant item.
+dataset:
+  split: dev
+baseline: bm25-default
+
+reranker_training:        # trained on SQuAD *train* (disjoint articles from dev)
+  split: train
+  queries: 20000
+  seed: 2
+  depth: 30
+  save_model: true        # this model is what the API serves
+
+experiments:
+  - name: bm25-default
+    description: Okapi BM25 with textbook parameters (k1=1.2, b=0.75)
+    retriever: {type: bm25}
+
+  - name: bm25-tuned
+    description: BM25 with k1/b tuned on 3,000 TRAIN questions (never on dev)
+    retriever: {type: bm25, k1: 0.6, b: 0.6}
+
+  - name: bm25-tuned-bigrams
+    description: Tuned BM25 + word-bigram terms
+    retriever: {type: bm25, k1: 0.6, b: 0.6, bigrams: true}
+
+  - name: bm25-no-title
+    description: Ablation - tuned BM25 without the article title prepended to each chunk
+    retriever: {type: bm25, k1: 0.6, b: 0.6}
+    title_prefix: false
+
+  - name: tfidf
+    description: TF-IDF cosine similarity (sublinear tf)
+    retriever: {type: tfidf}
+
+  - name: lsa-dense
+    description: Dense retrieval with 256-d LSA embeddings trained on the corpus
+    retriever: {type: lsa, dim: 256}
+
+  - name: hybrid-rrf
+    description: Reciprocal-rank fusion of tuned BM25 and LSA (equal weights)
+    retriever: {type: hybrid, parts: [{type: bm25, k1: 0.6, b: 0.6}, {type: lsa, dim: 256}]}
+
+  - name: hybrid-rrf-weighted
+    description: RRF with the dense side down-weighted to 0.3
+    retriever: {type: hybrid, parts: [{type: bm25, k1: 0.6, b: 0.6}, {type: lsa, dim: 256}], weights: [1.0, 0.3]}
+
+  - name: bm25-window100
+    description: Tuned BM25 over 100-word windows with 20-word overlap
+    chunking: {strategy: window, size: 100, overlap: 20}
+    retriever: {type: bm25, k1: 0.6, b: 0.6}
+
+  - name: bm25-sentence3
+    description: Tuned BM25 over 3-sentence chunks
+    chunking: {strategy: sentence, size: 3}
+    retriever: {type: bm25, k1: 0.6, b: 0.6}
+
+  - name: bm25-ltr-rerank
+    description: Tuned BM25 top-30 reranked by LambdaMART (25 features, trained on SQuAD train)
+    rerank: true

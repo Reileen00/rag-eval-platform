@@ -1,0 +1,17 @@
+{
+  "provider": "extractive-baseline",
+  "model": null,
+  "system": "bm25+rerank",
+  "k": 3,
+  "questions": 500,
+  "summary": {
+    "em": 0.0,
+    "f1": 0.1359,
+    "grounded": 0.998,
+    "abstained": 0.0,
+    "retrieval_hit": 0.878,
+    "f1_when_retrieved": 0.1511,
+    "f1_when_missed": 0.0267,
+    "abstain_when_missed": 0.0
+  }
+}

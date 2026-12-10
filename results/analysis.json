@@ -1,0 +1,2736 @@
+{
+  "overlap_definition": "share of the question's content words (stemmed, no stopwords) found in its gold passage",
+  "by_overlap": {
+    "<40%": {
+      "queries": 711,
+      "bm25-default": 0.1519,
+      "bm25-tuned": 0.1421,
+      "tfidf": 0.1477,
+      "lsa-dense": 0.0717,
+      "hybrid-rrf": 0.0928,
+      "bm25-ltr-rerank": 0.1674
+    },
+    "40-60%": {
+      "queries": 1608,
+      "bm25-default": 0.5641,
+      "bm25-tuned": 0.5529,
+      "tfidf": 0.5118,
+      "lsa-dense": 0.3066,
+      "hybrid-rrf": 0.416,
+      "bm25-ltr-rerank": 0.5877
+    },
+    "60-80%": {
+      "queries": 3335,
+      "bm25-default": 0.7817,
+      "bm25-tuned": 0.7862,
+      "tfidf": 0.7118,
+      "lsa-dense": 0.5088,
+      "hybrid-rrf": 0.6522,
+      "bm25-ltr-rerank": 0.818
+    },
+    ">=80%": {
+      "queries": 4916,
+      "bm25-default": 0.9205,
+      "bm25-tuned": 0.9341,
+      "tfidf": 0.86,
+      "lsa-dense": 0.7014,
+      "hybrid-rrf": 0.8179,
+      "bm25-ltr-rerank": 0.9493
+    }
+  },
+  "by_question_type": {
+    "what": {
+      "queries": 5740,
+      "bm25-default": 0.7695,
+      "bm25-tuned": 0.7726,
+      "tfidf": 0.7094,
+      "lsa-dense": 0.5406,
+      "hybrid-rrf": 0.6566,
+      "bm25-ltr-rerank": 0.8005
+    },
+    "who": {
+      "queries": 1279,
+      "bm25-default": 0.7475,
+      "bm25-tuned": 0.76,
+      "tfidf": 0.7013,
+      "lsa-dense": 0.5137,
+      "hybrid-rrf": 0.6333,
+      "bm25-ltr-rerank": 0.778
+    },
+    "when": {
+      "queries": 821,
+      "bm25-default": 0.799,
+      "bm25-tuned": 0.8173,
+      "tfidf": 0.7406,
+      "lsa-dense": 0.5396,
+      "hybrid-rrf": 0.6857,
+      "bm25-ltr-rerank": 0.8417
+    },
+    "where": {
+      "queries": 489,
+      "bm25-default": 0.7382,
+      "bm25-tuned": 0.7362,
+      "tfidf": 0.6769,
+      "lsa-dense": 0.4847,
+      "hybrid-rrf": 0.6258,
+      "bm25-ltr-rerank": 0.7771
+    },
+    "which": {
+      "queries": 708,
+      "bm25-default": 0.7952,
+      "bm25-tuned": 0.7994,
+      "tfidf": 0.7203,
+      "lsa-dense": 0.548,
+      "hybrid-rrf": 0.6497,
+      "bm25-ltr-rerank": 0.8164
+    },
+    "how": {
+      "queries": 408,
+      "bm25-default": 0.7402,
+      "bm25-tuned": 0.7402,
+      "tfidf": 0.6985,
+      "lsa-dense": 0.5049,
+      "hybrid-rrf": 0.6201,
+      "bm25-ltr-rerank": 0.7574
+    },
+    "how_many": {
+      "queries": 642,
+      "bm25-default": 0.7944,
+      "bm25-tuned": 0.8006,
+      "tfidf": 0.7321,
+      "lsa-dense": 0.5888,
+      "hybrid-rrf": 0.69,
+      "bm25-ltr-rerank": 0.8146
+    },
+    "why": {
+      "queries": 153,
+      "bm25-default": 0.8039,
+      "bm25-tuned": 0.8105,
+      "tfidf": 0.7516,
+      "lsa-dense": 0.5686,
+      "hybrid-rrf": 0.6928,
+      "bm25-ltr-rerank": 0.8301
+    },
+    "other": {
+      "queries": 94,
+      "bm25-default": 0.766,
+      "bm25-tuned": 0.7766,
+      "tfidf": 0.7234,
+      "lsa-dense": 0.5638,
+      "hybrid-rrf": 0.617,
+      "bm25-ltr-rerank": 0.7766
+    }
+  },
+  "best": "bm25-ltr-rerank",
+  "baseline": "bm25-tuned",
+  "failure_stats": {
+    "top1_failures": 2111,
+    "top1_from_same_article": 1626,
+    "rerank_fixed": 497,
+    "rerank_broke": 242
+  },
+  "failures": [
+    {
+      "question": "What year did Doctor Who first show on TV?",
+      "answers": [
+        "1963"
+      ],
+      "type": "who",
+      "overlap": 0.33,
+      "gold_rank": 40,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "Doctor Who is a British science-fiction television programme produced by the BBC since 1963. The programme depicts the adventures of the Doctor, a Time Lord\u2014a space and time-travelling humanoid alien. He explores the universe in his TARDIS, a sentient ..."
+      },
+      "top1": {
+        "title": "Doctor Who",
+        "text": "In 1975, Season 11 of the series won a Writers' Guild of Great Britain award for Best Writing in a Children's Serial. In 1996, BBC television held the \"Auntie Awards\" as the culmination of their \"TV60\" series, celebrating 60 years of BBC television ..."
+      }
+    },
+    {
+      "question": "When was Kublai's administration running out of money?",
+      "answers": [
+        "after 1279"
+      ],
+      "type": "when",
+      "overlap": 0.25,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Yuan dynasty",
+        "text": "Kublai's government faced financial difficulties after 1279. Wars and construction projects had drained the Mongol treasury. Efforts to raise and collect tax revenues were plagued by corruption and political scandals. Mishandled military expeditions followed ..."
+      },
+      "top1": {
+        "title": "Yuan dynasty",
+        "text": "Kublai's government after 1262 was a compromise between preserving Mongol interests in China and satisfying the demands of his Chinese subjects. He instituted the reforms proposed by his Chinese advisers by centralizing the bureaucracy, expanding the ..."
+      }
+    },
+    {
+      "question": "What percentage of money raised was earmarked for causes in the San Francisco area?",
+      "answers": [
+        "25",
+        "25 percent"
+      ],
+      "type": "what",
+      "overlap": 0.38,
+      "gold_rank": 8,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "The Super Bowl 50 Host Committee has vowed to be \"the most giving Super Bowl ever\", and will dedicate 25 percent of all money it raises for philanthropic causes in the Bay Area. The committee created the 50 fund as its philanthropic initiative and focuses on ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "On May 21, 2013, NFL owners at their spring meetings in Boston voted and awarded the game to Levi's Stadium. The $1.2 billion stadium opened in 2014. It is the first Super Bowl held in the San Francisco Bay Area since Super Bowl XIX in 1985, and the first in ..."
+      }
+    },
+    {
+      "question": "How many plant species make up the total in the rainforest?",
+      "answers": [
+        "40,000"
+      ],
+      "type": "how_many",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Amazon rainforest",
+        "text": "The region is home to about 2.5 million insect species, tens of thousands of plants, and some 2,000 birds and mammals. To date, at least 40,000 plant species, 2,200 fishes, 1,294 birds, 427 mammals, 428 amphibians, and 378 reptiles have been scientifically ..."
+      },
+      "top1": {
+        "title": "Amazon rainforest",
+        "text": "The biodiversity of plant species is the highest on Earth with one 2001 study finding a quarter square kilometer (62 acres) of Ecuadorian rainforest supports more than 1,100 tree species. A study in 1999 found one square kilometer (247 acres) of Amazon ..."
+      }
+    },
+    {
+      "question": "When did the North American French and Indian War end?",
+      "answers": [
+        "10 February 1763",
+        "signing of the Treaty of Paris on 10 February 1763"
+      ],
+      "type": "when",
+      "overlap": 0.83,
+      "gold_rank": 5,
+      "gold": {
+        "title": "French and Indian War",
+        "text": "The war in North America officially ended with the signing of the Treaty of Paris on 10 February 1763, and war in the European theatre of the Seven Years' War was settled by the Treaty of Hubertusburg on 15 February 1763. The British offered France the choice ..."
+      },
+      "top1": {
+        "title": "French and Indian War",
+        "text": "The French and Indian War (1754\u20131763) was the North American theater of the worldwide Seven Years' War. The war was fought between the colonies of British America and New France, with both sides supported by military units from their parent countries of Great ..."
+      }
+    },
+    {
+      "question": "The word imperialism has it's origins in which ancient language?",
+      "answers": [
+        "Latin"
+      ],
+      "type": "which",
+      "overlap": 0.33,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Imperialism",
+        "text": "Imperialism is a type of advocacy of empire. Its name originated from the Latin word \"imperium\", which means to rule over large territories. Imperialism is \"a policy of extending a country's power and influence through colonization, use of military force, or ..."
+      },
+      "top1": {
+        "title": "Newcastle upon Tyne",
+        "text": "The dialect of Newcastle is known as Geordie, and contains a large amount of vocabulary and distinctive word pronunciations not used in other parts of the United Kingdom. The Geordie dialect has much of its origins in the language spoken by the Anglo-Saxon ..."
+      }
+    },
+    {
+      "question": "When were the earliest Doctor Who books available?",
+      "answers": [
+        "1965",
+        "the mid-sixties"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "Doctor Who books have been published from the mid-sixties through to the present day. From 1965 to 1991 the books published were primarily novelised adaptations of broadcast episodes; beginning in 1991 an extensive line of original fiction was launched, the ..."
+      },
+      "top1": {
+        "title": "Doctor Who",
+        "text": "The earliest Doctor Who-related audio release was a 21-minute narrated abridgement of the First Doctor television story The Chase released in 1966. Ten years later, the first original Doctor Who audio was released on LP record; Doctor Who and the Pescatons ..."
+      }
+    },
+    {
+      "question": "What kind of network was ABC when it first began?",
+      "answers": [
+        "radio",
+        "radio network"
+      ],
+      "type": "when",
+      "overlap": 0.5,
+      "gold_rank": 31,
+      "gold": {
+        "title": "American Broadcasting Company",
+        "text": "ABC originally launched on October 12, 1943 as a radio network, separated from and serving as the successor to the NBC Blue Network, which had been purchased by Edward J. Noble. It extended its operations to television in 1948, following in the footsteps of ..."
+      },
+      "top1": {
+        "title": "American Broadcasting Company",
+        "text": "In the early 1970s, ABC completed its transition to color; the decade as a whole would mark a turning point for ABC, as it began to pass CBS and NBC in the ratings to become the first place network. It also began to use behavioral and demographic data to ..."
+      }
+    },
+    {
+      "question": "Where did the discharge from glaciers go in Europe in the last Ice Age?",
+      "answers": [
+        "Rhine",
+        "the Rhine"
+      ],
+      "type": "where",
+      "overlap": 0.8,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Rhine",
+        "text": "As northwest Europe slowly began to warm up from 22,000 years ago onward, frozen subsoil and expanded alpine glaciers began to thaw and fall-winter snow covers melted in spring. Much of the discharge was routed to the Rhine and its downstream extension. Rapid ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "Most of the Rhine's current course was not under the ice during the last Ice Age; although, its source must still have been a glacier. A tundra, with Ice Age flora and fauna, stretched across middle Europe, from Asia to the Atlantic Ocean. Such was the case ..."
+      }
+    },
+    {
+      "question": "What is a term for schools that receive government assistance?",
+      "answers": [
+        "aided"
+      ],
+      "type": "what",
+      "overlap": 0.4,
+      "gold_rank": 16,
+      "gold": {
+        "title": "Private school",
+        "text": "The other category of schools are those run and partly or fully funded by private individuals, private organizations and religious groups. The ones that accept government funds are called 'aided' schools. The private 'un-aided' schools are fully funded by ..."
+      },
+      "top1": {
+        "title": "Private school",
+        "text": "The Education Service Contracting scheme of the government provides financial assistance for tuition and other school fees of students turned away from public high schools because of enrollment overflows. The Tuition Fee Supplement is geared to students ..."
+      }
+    },
+    {
+      "question": "Why is Priestley usually given credit for being first to discover oxygen?",
+      "answers": [
+        "Because he published his findings first",
+        "he published his findings first",
+        "published his findings first"
+      ],
+      "type": "why",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Oxygen",
+        "text": "In the meantime, on August 1, 1774, an experiment conducted by the British clergyman Joseph Priestley focused sunlight on mercuric oxide (HgO) inside a glass tube, which liberated a gas he named \"dephlogisticated air\". He noted that candles burned brighter in ..."
+      },
+      "top1": {
+        "title": "Oxygen",
+        "text": "Oxygen was discovered independently by Carl Wilhelm Scheele, in Uppsala, in 1773 or earlier, and Joseph Priestley in Wiltshire, in 1774, but Priestley is often given priority because his work was published first. The name oxygen was coined in 1777 by Antoine ..."
+      }
+    },
+    {
+      "question": "How did Celeron feel about Native relations?",
+      "answers": [
+        "are very badly disposed towards the French, and are entirely devoted to the English",
+        "very badly disposed towards the French",
+        "very badly disposed towards the French, and are entirely devoted to the English"
+      ],
+      "type": "how",
+      "overlap": 0.25,
+      "gold_rank": 44,
+      "gold": {
+        "title": "French and Indian War",
+        "text": "In his extensively detailed report, C\u00e9loron wrote, \"All I can say is that the Natives of these localities are very badly disposed towards the French, and are entirely devoted to the English. I don't know in what way they could be brought back.\" Even before ..."
+      },
+      "top1": {
+        "title": "United Methodist Church",
+        "text": "The United Methodist Church is one tradition within the Christian Church. The United Methodist Church is active in ecumenical relations with other Christian groups and denominations. It is a member of the National Council of Churches, the World Council of ..."
+      }
+    },
+    {
+      "question": "When was the salary range listed valid for (month and year)?",
+      "answers": [
+        "September 2007"
+      ],
+      "type": "when",
+      "overlap": 0.17,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Teacher",
+        "text": "Salaries for Nursery, Primary and Secondary School teachers ranged from \u00a320,133 to \u00a341,004 in September 2007, although some salaries can go much higher depending on experience and extra responsibilities. Preschool teachers may earn \u00a320,980 annually.[citation ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "Teaching in Canada requires a post-secondary degree Bachelor's Degree. In most provinces a second Bachelor's Degree such as a Bachelor of Education is required to become a qualified teacher. Salary ranges from $40,000/year to $90,000/yr. Teachers have the ..."
+      }
+    },
+    {
+      "question": "What types of European groups were able to avoid the plague?",
+      "answers": [
+        "parts of Europe that had smaller trade relations with their neighbours",
+        "smaller trade relations with their neighbours"
+      ],
+      "type": "what",
+      "overlap": 0.17,
+      "gold_rank": 58,
+      "gold": {
+        "title": "Black Death",
+        "text": "From Italy, the disease spread northwest across Europe, striking France, Spain, Portugal and England by June 1348, then turned and spread east through Germany and Scandinavia from 1348 to 1350. It was introduced in Norway in 1349 when a ship landed at Ask\u00f8y, ..."
+      },
+      "top1": {
+        "title": "Black Death",
+        "text": "The historian Francis Aidan Gasquet wrote about the 'Great Pestilence' in 1893 and suggested that \"it would appear to be some form of the ordinary Eastern or bubonic plague\". He was able to adopt the epidemiology of the bubonic plague for the Black Death for ..."
+      }
+    },
+    {
+      "question": "What is the start of the salary year?",
+      "answers": [
+        "April 2008"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Teacher",
+        "text": "For the salary year beginning April 2008, unpromoted teachers in Scotland earned from \u00a320,427 for a Probationer, up to \u00a332,583 after 6 years teaching, but could then go on to earn up to \u00a339,942 as they complete the modules to earn Chartered Teacher Status ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "Salaries for primary teachers in Ireland depend mainly on seniority (i.e. holding the position of principal, deputy principal or assistant principal), experience and qualifications. Extra pay is also given for teaching through the Irish language, in a ..."
+      }
+    },
+    {
+      "question": "At what speed did the turbine operate?",
+      "answers": [
+        "16,000 rpm"
+      ],
+      "type": "what",
+      "overlap": 0.33,
+      "gold_rank": 13,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "On his 50th birthday in 1906, Tesla demonstrated his 200 horsepower (150 kilowatts) 16,000 rpm bladeless turbine. During 1910\u20131911 at the Waterside Power Station in New York, several of his bladeless turbine engines were tested at 100\u20135,000 hp."
+      },
+      "top1": {
+        "title": "Steam engine",
+        "text": "The main use for steam turbines is in electricity generation (in the 1990s about 90% of the world's electric production was by use of steam turbines) however the recent widespread application of large gas turbine units and typical combined cycle power plants ..."
+      }
+    },
+    {
+      "question": "Which two governing bodies have legislative veto power?",
+      "answers": [
+        "the European Parliament and the Council of the European Union"
+      ],
+      "type": "which",
+      "overlap": 0.8,
+      "gold_rank": 2,
+      "gold": {
+        "title": "European Union law",
+        "text": "While the Commission has a monopoly on initiating legislation, the European Parliament and the Council of the European Union have powers of amendment and veto during the legislative process. According to the Treaty on European Union articles 9 and 10, the EU ..."
+      },
+      "top1": {
+        "title": "Warsaw",
+        "text": "Legislative power in Warsaw is vested in a unicameral Warsaw City Council (Rada Miasta), which comprises 60 members. Council members are elected directly every four years. Like most legislative bodies, the City Council divides itself into committees which ..."
+      }
+    },
+    {
+      "question": "What did Luther call these donations?",
+      "answers": [
+        "false assurances",
+        "false assurances."
+      ],
+      "type": "what",
+      "overlap": 0.0,
+      "gold_rank": 80,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "He insisted that, since forgiveness was God's alone to grant, those who claimed that indulgences absolved buyers from all punishments and granted them salvation were in error. Christians, he said, must not slacken in following Christ on account of such false ..."
+      },
+      "top1": {
+        "title": "University of Chicago",
+        "text": "The University of Chicago was created and incorporated as a coeducational, secular institution in 1890 by the American Baptist Education Society and a donation from oil magnate and philanthropist John D. Rockefeller on land donated by Marshall Field. While ..."
+      }
+    },
+    {
+      "question": "When was ABC's first logo introduced?",
+      "answers": [
+        "1943",
+        "1946"
+      ],
+      "type": "when",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "American Broadcasting Company",
+        "text": "The ABC logo has evolved many times since the network's creation in 1943. The network's first logo, introduced in 1946, consisted of a television screen containing the letters \"T\" and \"V\", with a vertical ABC microphone in the center, referencing the ..."
+      },
+      "top1": {
+        "title": "American Broadcasting Company",
+        "text": "A revised version of the ABC logo was introduced for promotions for the 2013\u201314 season during the network's upfront presentation on May 14, 2013, and officially introduced on-air on June 17 (although some affiliates implemented the new design prior to then), ..."
+      }
+    },
+    {
+      "question": "What other compensation did Tesla get from Westinghouse?",
+      "answers": [
+        "paying his rent",
+        "paying his rent at the Hotel New Yorker",
+        "rent at the Hotel New Yorker"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Starting in 1934, the Westinghouse Electric & Manufacturing Company began paying Tesla $125 per month as well as paying his rent at the Hotel New Yorker, expenses the Company would pay for the rest of Tesla's life. Accounts on how this came about vary. ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "The mid 1890s saw the conglomerate General Electric, backed by financier J. P. Morgan, involved in takeover attempts and patent battles with Westinghouse Electric. Although a patent-sharing agreement was signed between the two companies in 1896 Westinghouse ..."
+      }
+    },
+    {
+      "question": "What was the occupation of Tesla's father?",
+      "answers": [
+        "Serbian Orthodox priest",
+        "priest"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla was born on 10 July [O.S. 28 June] 1856 into a Serb family in the village of Smiljan, Austrian Empire (modern-day Croatia). His father, Milutin Tesla, was a Serbian Orthodox priest. Tesla's mother, \u0110uka Tesla (n\u00e9e Mandi\u0107), whose father was also an ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering ..."
+      }
+    },
+    {
+      "question": "What responsibilities are pharmacists believed to be taking on more in the future?",
+      "answers": [
+        "increasingly expected to be compensated for their patient care skills",
+        "patient care skills",
+        "pharmacists are increasingly expected to be compensated for their patient care skills"
+      ],
+      "type": "what",
+      "overlap": 0.2,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Pharmacy",
+        "text": "In the coming decades, pharmacists are expected to become more integral within the health care system. Rather than simply dispensing medication, pharmacists are increasingly expected to be compensated for their patient care skills. In particular, Medication ..."
+      },
+      "top1": {
+        "title": "Pharmacy",
+        "text": "A Pharmacy Technician in the UK is considered a health care professional and often does not work under the direct supervision of a pharmacist (if employed in a hospital pharmacy) but instead is supervised and managed by other senior pharmacy technicians. In ..."
+      }
+    },
+    {
+      "question": "Why was the Rhine regulated?",
+      "answers": [
+        "constant flooding",
+        "constant flooding and strong sedimentation",
+        "to counteract the constant flooding and strong sedimentation"
+      ],
+      "type": "why",
+      "overlap": 0.5,
+      "gold_rank": 20,
+      "gold": {
+        "title": "Rhine",
+        "text": "A regulation of the Rhine was called for, with an upper canal near Diepoldsau and a lower canal at Fu\u00dfach, in order to counteract the constant flooding and strong sedimentation in the western Rhine Delta. The Dornbirner Ach had to be diverted, too, and it now ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "The Rhine emerges from Lake Constance, flows generally westward, as the Hochrhein, passes the Rhine Falls, and is joined by its major tributary, the river Aare. The Aare more than doubles the Rhine's water discharge, to an average of nearly 1,000 m3/s (35,000 ..."
+      }
+    },
+    {
+      "question": "What was another use for the weapon?",
+      "answers": [
+        "anti-aircraft purposes"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Later in life, Tesla made claims concerning a \"teleforce\" weapon after studying the Van de Graaff generator. The press variably referred to it as a \"peace ray\" or death ray. Tesla described the weapon as capable of being used against ground-based infantry or ..."
+      },
+      "top1": {
+        "title": "United Methodist Church",
+        "text": "The United Methodist Church maintains that war is incompatible with Christ's message and teachings. Therefore, the Church rejects war as an instrument of national foreign policy, to be employed only as a last resort in the prevention of such evils as ..."
+      }
+    },
+    {
+      "question": "Who provides the bill of quantities?",
+      "answers": [
+        "a quantity surveyor",
+        "quantity surveyor"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Construction",
+        "text": "In the modern industrialized world, construction usually involves the translation of designs into reality. A formal design team may be assembled to plan the physical proceedings, and to integrate those proceedings with the other parts. The design usually ..."
+      },
+      "top1": {
+        "title": "Force",
+        "text": "Forces act in a particular direction and have sizes dependent upon how strong the push or pull is. Because of these characteristics, forces are classified as \"vector quantities\". This means that forces follow a different set of mathematical rules than ..."
+      }
+    },
+    {
+      "question": "What branch is independant of the other branches?",
+      "answers": [
+        "Judiciary",
+        "The Judiciary"
+      ],
+      "type": "what",
+      "overlap": 0.0,
+      "gold_rank": 101,
+      "gold": {
+        "title": "Kenya",
+        "text": "Kenya is a presidential representative democratic republic. The President is both the head of state and head of government, and of a multi-party system. Executive power is exercised by the government. Legislative power is vested in both the government and the ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "The shape of the Rhine delta is determined by two bifurcations: first, at Millingen aan de Rijn, the Rhine splits into Waal and Pannerdens Kanaal, which changes its name to Nederrijn at Angeren, and second near Arnhem, the IJssel branches off from the ..."
+      }
+    },
+    {
+      "question": "What was the name of B\u00f6rte's second male child?",
+      "answers": [
+        "Chagatai",
+        "\u00d6gedei"
+      ],
+      "type": "what",
+      "overlap": 0.0,
+      "gold_rank": 101,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "B\u00f6rte had three more sons, Chagatai (1187\u20141241), \u00d6gedei (1189\u20141241), and Tolui (1190\u20131232). Genghis Khan also had many other children with his other wives, but they were excluded from the succession. While the names of sons were documented, daughters were ..."
+      },
+      "top1": {
+        "title": "Genghis Khan",
+        "text": "As previously arranged by his father, Tem\u00fcjin married B\u00f6rte of the Onggirat tribe when he was around 16 in order to cement alliances between their respective tribes. Soon after B\u00f6rte's marriage to Tem\u00fcjin, she was kidnapped by the Merkits and reportedly given ..."
+      }
+    },
+    {
+      "question": "From what French King did the Huguenot name possibly descend?",
+      "answers": [
+        "Hugues Capet"
+      ],
+      "type": "what",
+      "overlap": 0.4,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Some disagree with such double or triple non-French linguistic origins, arguing that for the word to have spread into common use in France, it must have originated in the French language. The \"Hugues hypothesis\" argues that the name was derived by association ..."
+      },
+      "top1": {
+        "title": "Huguenot",
+        "text": "Paul Revere was descended from Huguenot refugees, as was Henry Laurens, who signed the Articles of Confederation for South Carolina; Jack Jouett, who made the ride from Cuckoo Tavern to warn Thomas Jefferson and others that Tarleton and his men were on their ..."
+      }
+    },
+    {
+      "question": "How long has the Rhine coastline been in the same location?",
+      "answers": [
+        "7000 years",
+        "last 7000 years"
+      ],
+      "type": "how",
+      "overlap": 0.5,
+      "gold_rank": 8,
+      "gold": {
+        "title": "Rhine",
+        "text": "Since 7500 yr ago, a situation with tides and currents, very similar to present has existed. Rates of sea-level rise had dropped so far, that natural sedimentation by the Rhine and coastal processes together, could compensate the transgression by the sea; in ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "Before the St. Elizabeth's flood (1421), the Meuse flowed just south of today's line Merwede-Oude Maas to the North Sea and formed an archipelago-like estuary with Waal and Lek. This system of numerous bays, estuary-like extended rivers, many islands and ..."
+      }
+    },
+    {
+      "question": "What time do they normally have tea?",
+      "answers": [
+        "10 o'clock",
+        "10 o'clock tea (chai ya saa nne) and 4 pm",
+        "10 o'clock tea (chai ya saa nne) and 4 pm tea"
+      ],
+      "type": "what",
+      "overlap": 0.33,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Kenya",
+        "text": "Kenyans generally have three meals in a day \u2013 breakfast in the morning (kiamsha kinywa), lunch in the afternoon (chakula cha mchana) and supper in the evening (chakula cha jioni or known simply as \"chajio\"). In between, they have the 10 o'clock tea (chai ya ..."
+      },
+      "top1": {
+        "title": "Scottish Parliament",
+        "text": "Immediately after Decision Time a \"Members Debate\" is held, which lasts for 45 minutes. Members Business is a debate on a motion proposed by an MSP who is not a Scottish minister. Such motions are on issues which may be of interest to a particular area such ..."
+      }
+    },
+    {
+      "question": "What are the main threats facing the Amazon rainforest in the current century?",
+      "answers": [
+        "climate change in addition to deforestation"
+      ],
+      "type": "what",
+      "overlap": 0.43,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Amazon rainforest",
+        "text": "One computer model of future climate change caused by greenhouse gas emissions shows that the Amazon rainforest could become unsustainable under conditions of severely reduced rainfall and increased temperatures, leading to an almost complete loss of ..."
+      },
+      "top1": {
+        "title": "Amazon rainforest",
+        "text": "Terra preta (black earth), which is distributed over large areas in the Amazon forest, is now widely accepted as a product of indigenous soil management. The development of this fertile soil allowed agriculture and silviculture in the previously hostile ..."
+      }
+    },
+    {
+      "question": "From which countries did the Norse originate?",
+      "answers": [
+        "Denmark, Iceland and Norway"
+      ],
+      "type": "which",
+      "overlap": 0.33,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Normans",
+        "text": "The Normans (Norman: Nourmands; French: Normands; Latin: Normanni) were the people who in the 10th and 11th centuries gave their name to Normandy, a region in France. They were descended from Norse (\"Norman\" comes from \"Norseman\") raiders and pirates from ..."
+      },
+      "top1": {
+        "title": "Normans",
+        "text": "The descendants of Rollo's Vikings and their Frankish wives would replace the Norse religion and Old Norse language with Catholicism (Christianity) and the Gallo-Romance language of the local people, blending their maternal Frankish heritage with Old Norse ..."
+      }
+    },
+    {
+      "question": "What station aired the Super Bowl?",
+      "answers": [
+        "CBS"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 17,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "CBS broadcast Super Bowl 50 in the U.S., and charged an average of $5 million for a 30-second commercial during the game. The Super Bowl 50 halftime show was headlined by the British rock group Coldplay with special guest performers Beyonc\u00e9 and Bruno Mars, ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "20th Century Fox, Lionsgate, Paramount Pictures, Universal Studios and Walt Disney Studios paid for movie trailers to be aired during the Super Bowl. Fox paid for Deadpool, X-Men: Apocalypse, Independence Day: Resurgence and Eddie the Eagle, Lionsgate paid ..."
+      }
+    },
+    {
+      "question": "What happened to his lab?",
+      "answers": [
+        "His lab was torn down",
+        "torn down",
+        "torn down in 1904"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "On 7 January 1900, Tesla left Colorado Springs.[citation needed] His lab was torn down in 1904, and its contents were sold two years later to satisfy a debt."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "During his time at his lab, Tesla observed unusual signals from his receiver which he concluded may be communications from another planet. He mentioned them in a letter to reporter Julian Hawthorne at the Philadelphia North American on 8 December 1899 and in ..."
+      }
+    },
+    {
+      "question": "Who was reintroduced for the 50th Anniversary special?",
+      "answers": [
+        "Zygons"
+      ],
+      "type": "who",
+      "overlap": 0.75,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "With the show's 2005 revival, executive producer Russell T Davies stated his intention to reintroduce classic icons of Doctor Who one step at a time: the Autons with the Nestene Consciousness and Daleks in series 1, Cybermen in series 2, the Macra and the ..."
+      },
+      "top1": {
+        "title": "Doctor Who",
+        "text": "A new arrangement of the theme, once again by Gold, was introduced in the 2007 Christmas special episode, \"Voyage of the Damned\"; Gold returned as composer for the 2010 series. He was responsible for a new version of the theme which was reported to have had a ..."
+      }
+    },
+    {
+      "question": "What was the theme of Super Bowl 50?",
+      "answers": [
+        "\"golden anniversary",
+        "\"golden anniversary\"",
+        "gold-themed"
+      ],
+      "type": "what",
+      "overlap": 0.75,
+      "gold_rank": 11,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "In the United States, the game was televised by CBS, as part of a cycle between the three main broadcast television partners of the NFL. The network's lead broadcast team of Jim Nantz and Phil Simms called the contest, with Tracy Wolfson and Evan Washburn on ..."
+      }
+    },
+    {
+      "question": "Which regions have temperate climates?",
+      "answers": [
+        "Mid-Atlantic",
+        "Northern Europe and the Mid-Atlantic"
+      ],
+      "type": "which",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Imperialism",
+        "text": "According to geographic scholars under colonizing empires, the world could be split into climatic zones. These scholars believed that Northern Europe and the Mid-Atlantic temperate climate produced a hard-working, moral, and upstanding human being. ..."
+      },
+      "top1": {
+        "title": "Kenya",
+        "text": "Kenya has a warm and humid tropical climate on its Indian Ocean coastline. The climate is cooler in the savannah grasslands around the capital city, Nairobi, and especially closer to Mount Kenya, which has snow permanently on its peaks. Further inland, in the ..."
+      }
+    },
+    {
+      "question": "What are white blood cells known as?",
+      "answers": [
+        "Leukocytes"
+      ],
+      "type": "what",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Immune system",
+        "text": "Leukocytes (white blood cells) act like independent, single-celled organisms and are the second arm of the innate immune system. The innate leukocytes include the phagocytes (macrophages, neutrophils, and dendritic cells), mast cells, eosinophils, basophils, ..."
+      },
+      "top1": {
+        "title": "Immune system",
+        "text": "Inflammation is one of the first responses of the immune system to infection. The symptoms of inflammation are redness, swelling, heat, and pain, which are caused by increased blood flow into tissue. Inflammation is produced by eicosanoids and cytokines, ..."
+      }
+    },
+    {
+      "question": "How long would the astronauts be project to be able to stay on the moon for in the latter missions?",
+      "answers": [
+        "over three days",
+        "three days."
+      ],
+      "type": "how",
+      "overlap": 0.43,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Apollo program",
+        "text": "The contracted batch of 15 Saturn Vs were enough for lunar landing missions through Apollo 20. NASA publicized a preliminary list of eight more planned landing sites, with plans to increase the mass of the CSM and LM for the last five missions, along with the ..."
+      },
+      "top1": {
+        "title": "Apollo program",
+        "text": "The Apollo astronauts were chosen from the Project Mercury and Gemini veterans, plus from two later astronaut groups. All missions were commanded by Gemini or Mercury veterans. Crews on all development flights (except the Earth orbit CSM development flights) ..."
+      }
+    },
+    {
+      "question": "What Chinese dynasty did the Mongols found?",
+      "answers": [
+        "Yuan",
+        "Yuan dynasty"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 16,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "There are conflicting views of Genghis Khan in the People's Republic of China with some viewing him positively in the Inner Mongolia region where there are a monument and buildings about him and where there is a considerable number of Mongols in the area with ..."
+      },
+      "top1": {
+        "title": "Yuan dynasty",
+        "text": "The Yuan dynasty is considered both a successor to the Mongol Empire and an imperial Chinese dynasty. It was the khanate ruled by the successors of M\u00f6ngke Khan after the division of the Mongol Empire. In official Chinese histories, the Yuan dynasty bore the ..."
+      }
+    },
+    {
+      "question": "Who ruled the duchy of Normandy",
+      "answers": [
+        "Richard I"
+      ],
+      "type": "who",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Normans",
+        "text": "The Norman dynasty had a major political, cultural and military impact on medieval Europe and even the Near East. The Normans were famed for their martial spirit and eventually for their Christian piety, becoming exponents of the Catholic orthodoxy into which ..."
+      },
+      "top1": {
+        "title": "Normans",
+        "text": "In the course of the 10th century, the initially destructive incursions of Norse war bands into the rivers of France evolved into more permanent encampments that included local women and personal property. The Duchy of Normandy, which began in 911 as a ..."
+      }
+    },
+    {
+      "question": "Who led the North American Huguenot colonial expedition?",
+      "answers": [
+        "Jess\u00e9 de Forest"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Barred by the government from settling in New France, Huguenots led by Jess\u00e9 de Forest, sailed to North America in 1624 and settled instead in the Dutch colony of New Netherland (later incorporated into New York and New Jersey); as well as Great Britain's ..."
+      },
+      "top1": {
+        "title": "Huguenot",
+        "text": "French Huguenots made two attempts to establish a haven in North America. In 1562, naval officer Jean Ribault led an expedition that explored Florida and the present-day Southeastern U.S., and founded the outpost of Charlesfort on Parris Island, South ..."
+      }
+    },
+    {
+      "question": "What researcher first used the word oxygen ?",
+      "answers": [
+        "Antoine Lavoisier",
+        "Lavoisier"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 31,
+      "gold": {
+        "title": "Oxygen",
+        "text": "Oxygen was discovered independently by Carl Wilhelm Scheele, in Uppsala, in 1773 or earlier, and Joseph Priestley in Wiltshire, in 1774, but Priestley is often given priority because his work was published first. The name oxygen was coined in 1777 by Antoine ..."
+      },
+      "top1": {
+        "title": "Oxygen",
+        "text": "Uptake of O\n2 from the air is the essential purpose of respiration, so oxygen supplementation is used in medicine. Treatment not only increases oxygen levels in the patient's blood, but has the secondary effect of decreasing resistance to blood flow in many ..."
+      }
+    },
+    {
+      "question": "What was incorporated to help slow the CM's decent back to Earth?",
+      "answers": [
+        "Parachutes"
+      ],
+      "type": "what",
+      "overlap": 0.33,
+      "gold_rank": 12,
+      "gold": {
+        "title": "Apollo program",
+        "text": "The Command Module (CM) was the conical crew cabin, designed to carry three astronauts from launch to lunar orbit and back to an Earth ocean landing. It was the only component of the Apollo spacecraft to survive without major configuration changes as the ..."
+      },
+      "top1": {
+        "title": "Geology",
+        "text": "Petrologists can also use fluid inclusion data and perform high temperature and pressure physical experiments to understand the temperatures and pressures at which different mineral phases appear, and how they change through igneous and metamorphic processes. ..."
+      }
+    },
+    {
+      "question": "What version of the English translation of the Bible did Luther's translation affect?",
+      "answers": [
+        "Tyndale",
+        "Tyndale Bible",
+        "Tyndale Bible."
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "His translation of the Bible into the vernacular (instead of Latin) made it more accessible, which had a tremendous impact on the church and German culture. It fostered the development of a standard version of the German language, added several principles to ..."
+      },
+      "top1": {
+        "title": "Martin Luther",
+        "text": "Published at a time of rising demand for German-language publications, Luther's version quickly became a popular and influential Bible translation. As such, it made a significant contribution to the evolution of the German language and literature. Furnished ..."
+      }
+    },
+    {
+      "question": "What was the ancestor of chloroplasts?",
+      "answers": [
+        "a photosynthetic cyanobacterium",
+        "a photosynthetic cyanobacterium that was engulfed by an early eukaryotic cell",
+        "photosynthetic cyanobacterium that was engulfed by an early eukaryotic cell"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 6,
+      "gold": {
+        "title": "Chloroplast",
+        "text": "Chloroplasts are highly dynamic\u2014they circulate and are moved around within plant cells, and occasionally pinch in two to reproduce. Their behavior is strongly influenced by environmental factors like light color and intensity. Chloroplasts, like mitochondria, ..."
+      },
+      "top1": {
+        "title": "Chloroplast",
+        "text": "Cyanobacteria are considered the ancestors of chloroplasts. They are sometimes called blue-green algae even though they are prokaryotes. They are a diverse phylum of bacteria capable of carrying out photosynthesis, and are gram-negative, meaning that they ..."
+      }
+    },
+    {
+      "question": "What date did Tesla begin his Colorado Springs experiments?",
+      "answers": [
+        "15 June 1899"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "On 17 May 1899, Tesla moved to Colorado Springs, where he would have room for his high-voltage, high-frequency experiments; his lab was located near Foote Ave. and Kiowa St. He chose this location because the polyphase alternating current power distribution ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "In 1899, John Jacob Astor IV invested $100,000 for Tesla to further develop and produce a new lighting system. Instead, Tesla used the money to fund his Colorado Springs experiments."
+      }
+    },
+    {
+      "question": "When did Tesla move to New York City?",
+      "answers": [
+        "1884"
+      ],
+      "type": "when",
+      "overlap": 1.0,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "In 1882, Tesla began working for the Continental Edison Company in France, designing and making improvements to electrical equipment. In June 1884, he relocated to New York City:57\u201360 where he was hired by Thomas Edison to work at his Edison Machine Works on ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "Tesla was 6 feet 2 inches (1.88 m) tall and weighed 142 pounds (64 kg), with almost no weight variance from 1888 to about 1926.:292 He was an elegant, stylish figure in New York City, meticulous in his grooming, clothing, and regimented in his daily ..."
+      }
+    },
+    {
+      "question": "What trading route joined Khwarezmia and the Mongol Empire?",
+      "answers": [
+        "Silk Road",
+        "the Silk Road"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "In the early 13th century, the Khwarazmian dynasty was governed by Shah Ala ad-Din Muhammad. Genghis Khan saw the potential advantage in Khwarezmia as a commercial trading partner using the Silk Road, and he initially sent a 500-man caravan to establish ..."
+      },
+      "top1": {
+        "title": "Genghis Khan",
+        "text": "With such a small force, the invading Mongols were forced to change strategies and resort to inciting internal revolt among Kuchlug's supporters, leaving the Qara Khitai more vulnerable to Mongol conquest. As a result, Kuchlug's army was defeated west of ..."
+      }
+    },
+    {
+      "question": "Who went to Fort Dusquesne in June 1755?",
+      "answers": [
+        "Braddock",
+        "Braddock (with George Washington",
+        "Braddock (with George Washington as one of his aides) led about 1,500 army troops"
+      ],
+      "type": "who",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "French and Indian War",
+        "text": "Braddock (with George Washington as one of his aides) led about 1,500 army troops and provincial militia on an expedition in June 1755 to take Fort Duquesne. The expedition was a disaster. It was attacked by French and Indian soldiers ambushing them from up ..."
+      },
+      "top1": {
+        "title": "French and Indian War",
+        "text": "Colonel Monckton, in the sole British success that year, captured Fort Beaus\u00e9jour in June 1755, cutting the French fortress at Louisbourg off from land-based reinforcements. To cut vital supplies to Louisbourg, Nova Scotia's Governor Charles Lawrence ordered ..."
+      }
+    },
+    {
+      "question": "Imperialism is most often associated with which sovereignty?",
+      "answers": [
+        "British",
+        "British Empire",
+        "Terra nullius"
+      ],
+      "type": "which",
+      "overlap": 0.33,
+      "gold_rank": 11,
+      "gold": {
+        "title": "Imperialism",
+        "text": "The principles of imperialism are often generalizable to the policies and practices of the British Empire \"during the last generation, and proceeds rather by diagnosis than by historical description\". British imperialism often used the concept of Terra ..."
+      },
+      "top1": {
+        "title": "Imperialism",
+        "text": "\"The word \u2018empire\u2019 comes from the Latin word imperium; for which the closest modern English equivalent would perhaps be \u2018sovereignty\u2019, or simply \u2018rule\u2019\". The greatest distinction of an empire is through the amount of land that a nation has conquered and ..."
+      }
+    },
+    {
+      "question": "Who did he fire?",
+      "answers": [
+        "a secretary",
+        "secretary"
+      ],
+      "type": "who",
+      "overlap": 0.0,
+      "gold_rank": 101,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla could be harsh at times and openly expressed disgust for overweight people, such as when he fired a secretary because of her weight.:110 He was quick to criticize clothing; on several occasions, Tesla directed a subordinate to go home and change her ..."
+      },
+      "top1": {
+        "title": "French and Indian War",
+        "text": "The war in North America officially ended with the signing of the Treaty of Paris on 10 February 1763, and war in the European theatre of the Seven Years' War was settled by the Treaty of Hubertusburg on 15 February 1763. The British offered France the choice ..."
+      }
+    },
+    {
+      "question": "What sort of continental sculptors are represented in the British Galleries of the V&A?",
+      "answers": [
+        "British and Europeans who were based in Britain",
+        "Europeans who were based in Britain",
+        "both British and Europeans"
+      ],
+      "type": "what",
+      "overlap": 0.43,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Victoria and Albert Museum",
+        "text": "Sculptors both British and Europeans who were based in Britain and whose work is in the collection include Nicholas Stone, Caius Gabriel Cibber, Grinling Gibbons, John Michael Rysbrack, Louis-Fran\u00e7ois Roubiliac, Peter Scheemakers, Sir Henry Cheere, Agostino ..."
+      },
+      "top1": {
+        "title": "Victoria and Albert Museum",
+        "text": "With the opening of the Dorothy and Michael Hintze sculpture galleries in 2006 it was decided to extend the chronology of the works on display up to 1950; this has involved loans by other museums, including Tate Britain, so works by Henry Moore and Jacob ..."
+      }
+    },
+    {
+      "question": "How many galleries does the V&A have?",
+      "answers": [
+        "145",
+        "145 galleries"
+      ],
+      "type": "how_many",
+      "overlap": 1.0,
+      "gold_rank": 7,
+      "gold": {
+        "title": "Victoria and Albert Museum",
+        "text": "The V&A covers 12.5 acres (51,000 m2) and 145 galleries. Its collection spans 5,000 years of art, from ancient times to the present day, from the cultures of Europe, North America, Asia and North Africa. The holdings of ceramics, glass, textiles, costumes, ..."
+      },
+      "top1": {
+        "title": "Victoria and Albert Museum",
+        "text": "The V&A is in discussion with the University of Dundee, University of Abertay, Dundee City Council and the Scottish Government with a view to opening a new \u00a343 million gallery in Dundee that would use the V&A brand although it would be funded through and ..."
+      }
+    },
+    {
+      "question": "Where is a teacher most likely to be teaching at?",
+      "answers": [
+        "school"
+      ],
+      "type": "where",
+      "overlap": 0.67,
+      "gold_rank": 19,
+      "gold": {
+        "title": "Teacher",
+        "text": "The role of teacher is often formal and ongoing, carried out at a school or other place of formal education. In many countries, a person who wishes to become a teacher must first obtain specified professional qualifications or credentials from a university or ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "Teachers that exhibit enthusiasm can lead to students who are more likely to be engaged, interested, energetic, and curious about learning the subject matter. Recent research has found a correlation between teacher enthusiasm and students' intrinsic ..."
+      }
+    },
+    {
+      "question": "What field involves the study of the immune system?",
+      "answers": [
+        "Immunology"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Immune system",
+        "text": "Disorders of the immune system can result in autoimmune diseases, inflammatory diseases and cancer. Immunodeficiency occurs when the immune system is less active than normal, resulting in recurring and life-threatening infections. In humans, immunodeficiency ..."
+      },
+      "top1": {
+        "title": "Immune system",
+        "text": "Larger drugs (>500 Da) can provoke a neutralizing immune response, particularly if the drugs are administered repeatedly, or in larger doses. This limits the effectiveness of drugs based on larger peptides and proteins (which are typically larger than 6000 ..."
+      }
+    },
+    {
+      "question": "What industry did the nobleman establish with this settlement?",
+      "answers": [
+        "glass-making"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 83,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Prince Louis de Cond\u00e9, along with his sons Daniel and Osias,[citation needed] arranged with Count Ludwig von Nassau-Saarbr\u00fccken to establish a Huguenot community in present-day Saarland in 1604. The Count supported mercantilism and welcomed technically ..."
+      },
+      "top1": {
+        "title": "Warsaw",
+        "text": "The first fortified settlements on the site of today's Warsaw were located in Br\u00f3dno (9th/10th century) and Jazd\u00f3w (12th/13th century). After Jazd\u00f3w was raided by nearby clans and dukes, a new similar settlement was established on the site of a small fishing ..."
+      }
+    },
+    {
+      "question": "Who designed the Sage Gateshead music center?",
+      "answers": [
+        "Norman Foster"
+      ],
+      "type": "who",
+      "overlap": 0.8,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Newcastle upon Tyne",
+        "text": "Large-scale regeneration has replaced former shipping premises with imposing new office developments; an innovative tilting bridge, the Gateshead Millennium Bridge was commissioned by Gateshead Council and has integrated the older Newcastle Quayside more ..."
+      },
+      "top1": {
+        "title": "Newcastle upon Tyne",
+        "text": "Newcastle Mela, held on the late August bank holiday weekend, is an annual two-day multicultural event, blending drama, music and food from Punjabi, Pakistani, Bengali and Hindu cultures. NewcastleGateshead also holds an annual International Arts Fair. The ..."
+      }
+    },
+    {
+      "question": "How sure did the statement say scientists were that temperatures would keep rising?",
+      "answers": [
+        "at least 90%",
+        "at least 90% certain"
+      ],
+      "type": "how",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Intergovernmental Panel on Climate Change",
+        "text": "In 2001, 16 national science academies issued a joint statement on climate change. The joint statement was made by the Australian Academy of Science, the Royal Flemish Academy of Belgium for Science and the Arts, the Brazilian Academy of Sciences, the Royal ..."
+      },
+      "top1": {
+        "title": "Intergovernmental Panel on Climate Change",
+        "text": "On 1 February 2007, the eve of the publication of IPCC's major report on climate, a study was published suggesting that temperatures and sea levels have been rising at or above the maximum rates proposed during the last IPCC report in 2001. The study compared ..."
+      }
+    },
+    {
+      "question": "What was Tesla's idea regarding Earth?",
+      "answers": [
+        "earth had a resonant frequency",
+        "that the earth had a resonant frequency.",
+        "the earth had a resonant frequency"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 53,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla investigated atmospheric electricity, observing lightning signals via his receivers. He stated that he observed stationary waves during this time. The great distances and the nature of what Tesla was detecting from lightning storms confirmed his belief ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "The investors showed little interest in Tesla's ideas for new types of motors and electrical transmission equipment and also seemed to think it was better to develop an electrical utility than invent new systems. They eventually forced Tesla out leaving him ..."
+      }
+    },
+    {
+      "question": "Who is the producer of Doctor Who?",
+      "answers": [
+        "BBC"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 23,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "Doctor Who is a British science-fiction television programme produced by the BBC since 1963. The programme depicts the adventures of the Doctor, a Time Lord\u2014a space and time-travelling humanoid alien. He explores the universe in his TARDIS, a sentient ..."
+      },
+      "top1": {
+        "title": "Doctor Who",
+        "text": "Producers introduced the concept of regeneration to permit the recasting of the main character. This was first prompted by original star William Hartnell's poor health. The actual term \"regeneration\" was not initially conceived of until the Doctor's third ..."
+      }
+    },
+    {
+      "question": "What tribe did Toghrul lead?",
+      "answers": [
+        "Keraites",
+        "the Keraites"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "Tem\u00fcjin began his ascent to power by offering himself as an ally (or, according to other sources, a vassal) to his father's anda (sworn brother or blood brother) Toghrul, who was Khan of the Keraites, and is better known by the Chinese title \"Wang Khan\", ..."
+      },
+      "top1": {
+        "title": "Genghis Khan",
+        "text": "As previously arranged by his father, Tem\u00fcjin married B\u00f6rte of the Onggirat tribe when he was around 16 in order to cement alliances between their respective tribes. Soon after B\u00f6rte's marriage to Tem\u00fcjin, she was kidnapped by the Merkits and reportedly given ..."
+      }
+    },
+    {
+      "question": "What was one thing that was specifically tested on the Apollo 4 test launch regarding the CM?",
+      "answers": [
+        "Service Module engine",
+        "capability of the Command Module's heat shield to survive a trans-lunar reentry",
+        "heat shield"
+      ],
+      "type": "what",
+      "overlap": 0.38,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Apollo program",
+        "text": "The delay in the CSM caused by the fire enabled NASA to catch up on man-rating the LM and Saturn V. Apollo 4 (AS-501) was the first unmanned flight of the Saturn V, carrying a Block I CSM on November 9, 1967. The capability of the Command Module's heat shield ..."
+      },
+      "top1": {
+        "title": "Apollo program",
+        "text": "Apollo 5 (AS-204) was the first unmanned test flight of LM in Earth orbit, launched from pad 37 on January 22, 1968, by the Saturn IB that would have been used for Apollo 1. The LM engines were successfully test-fired and restarted, despite a computer ..."
+      }
+    },
+    {
+      "question": "How far is Newcastle's airport from the center of town?",
+      "answers": [
+        "6",
+        "6 miles"
+      ],
+      "type": "how",
+      "overlap": 0.2,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Newcastle upon Tyne",
+        "text": "Newcastle International Airport is located approximately 6 miles (9.7 km) from the city centre on the northern outskirts of the city near Ponteland and is the larger of the two main airports serving the North East. It is connected to the city via the Metro ..."
+      },
+      "top1": {
+        "title": "Newcastle upon Tyne",
+        "text": "The Parish Church of St Andrew is traditionally recognised as 'the oldest church in this town'. The present building was begun in the 12th Century and the last addition to it, apart from the vestries, was the main porch in 1726. It is quite possible that ..."
+      }
+    },
+    {
+      "question": "Where was Victoria first set to be located in Australia?",
+      "answers": [
+        "New South Wales"
+      ],
+      "type": "where",
+      "overlap": 0.5,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Victoria (Australia)",
+        "text": "Prior to European settlement, the area now constituting Victoria was inhabited by a large number of Aboriginal peoples, collectively known as the Koori. With Great Britain having claimed the entire Australian continent east of the 135th meridian east in 1788, ..."
+      },
+      "top1": {
+        "title": "Victoria (Australia)",
+        "text": "The Premier of Victoria is the leader of the political party or coalition with the most seats in the Legislative Assembly. The Premier is the public face of government and, with cabinet, sets the legislative and political agenda. Cabinet consists of ..."
+      }
+    },
+    {
+      "question": "When did the first French language bible appear?",
+      "answers": [
+        "1294",
+        "Around 1294"
+      ],
+      "type": "when",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Huguenot",
+        "text": "The availability of the Bible in vernacular languages was important to the spread of the Protestant movement and development of the Reformed church in France. The country had a long history of struggles with the papacy by the time the Protestant Reformation ..."
+      },
+      "top1": {
+        "title": "Huguenot",
+        "text": "Other predecessors of the Reformed church included the pro-reform and Gallican Roman Catholics, such as Jacques Lefevre (c. 1455\u20131536). The Gallicans briefly achieved independence for the French church, on the principle that the religion of France could not ..."
+      }
+    },
+    {
+      "question": "On what date was Victoria declared independent from New South Wales?",
+      "answers": [
+        "1 July 1851"
+      ],
+      "type": "what",
+      "overlap": 0.57,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Victoria (Australia)",
+        "text": "On 1 July 1851, writs were issued for the election of the first Victorian Legislative Council, and the absolute independence of Victoria from New South Wales was established proclaiming a new Colony of Victoria. Days later, still in 1851 gold was discovered ..."
+      },
+      "top1": {
+        "title": "Victoria (Australia)",
+        "text": "Prior to European settlement, the area now constituting Victoria was inhabited by a large number of Aboriginal peoples, collectively known as the Koori. With Great Britain having claimed the entire Australian continent east of the 135th meridian east in 1788, ..."
+      }
+    },
+    {
+      "question": "Who was the first quarterback to take two teams to more than one Super Bowl?",
+      "answers": [
+        "Manning",
+        "Peyton Manning"
+      ],
+      "type": "who",
+      "overlap": 1.0,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "Peyton Manning became the first quarterback ever to lead two different teams to multiple Super Bowls. He is also the oldest quarterback ever to play in a Super Bowl at age 39. The past record was held by John Elway, who led the Broncos to victory in Super ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "This was the first Super Bowl to feature a quarterback on both teams who was the #1 pick in their draft classes. Manning was the #1 selection of the 1998 NFL draft, while Newton was picked first in 2011. The matchup also pits the top two picks of the 2011 ..."
+      }
+    },
+    {
+      "question": "The rate of clearing of forest from 2000 to 2005 was how many square miles per year?",
+      "answers": [
+        "22,392 km2 or 8,646 sq mi",
+        "8,646",
+        "8,646 sq mi"
+      ],
+      "type": "how_many",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Amazon rainforest",
+        "text": "The needs of soy farmers have been used to justify many of the controversial transportation projects that are currently developing in the Amazon. The first two highways successfully opened up the rainforest and led to increased settlement and deforestation. ..."
+      },
+      "top1": {
+        "title": "Amazon rainforest",
+        "text": "In 2010 the Amazon rainforest experienced another severe drought, in some ways more extreme than the 2005 drought. The affected region was approximate 1,160,000 square miles (3,000,000 km2) of rainforest, compared to 734,000 square miles (1,900,000 km2) in ..."
+      }
+    },
+    {
+      "question": "In early Pleistocene, what direction did the Rhine flow?",
+      "answers": [
+        "northwest"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Rhine",
+        "text": "Around 2.5 million years ago (ending 11,600 years ago) was the geological period of the Ice Ages. Since approximately 600,000 years ago, six major Ice Ages have occurred, in which sea level dropped 120 m (390 ft) and much of the continental margins became ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "Through stream capture, the Rhine extended its watershed southward. By the Pliocene period, the Rhine had captured streams down to the Vosges Mountains, including the Mosel, the Main and the Neckar. The northern Alps were then drained by the Rhone. By the ..."
+      }
+    },
+    {
+      "question": "When was Nikola Tesla born?",
+      "answers": [
+        "10 July 1856",
+        "1856"
+      ],
+      "type": "when",
+      "overlap": 0.67,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Nikola Tesla (Serbian Cyrillic: \u041d\u0438\u043a\u043e\u043b\u0430 \u0422\u0435\u0441\u043b\u0430; 10 July 1856 \u2013 7 January 1943) was a Serbian American inventor, electrical engineer, mechanical engineer, physicist, and futurist best known for his contributions to the design of the modern alternating current ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "Tesla was born on 10 July [O.S. 28 June] 1856 into a Serb family in the village of Smiljan, Austrian Empire (modern-day Croatia). His father, Milutin Tesla, was a Serbian Orthodox priest. Tesla's mother, \u0110uka Tesla (n\u00e9e Mandi\u0107), whose father was also an ..."
+      }
+    },
+    {
+      "question": "What did Tesla mistakenly believe X-rays were?",
+      "answers": [
+        "longitudinal waves",
+        "longitudinal waves, such as those produced in waves in plasmas"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla noted the hazards of working with his circuit and single-node X-ray-producing devices. In his many notes on the early investigation of this phenomenon, he attributed the skin damage to various causes. He believed early on that damage to the skin was not ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "In March 1896, after hearing of Wilhelm R\u00f6ntgen's discovery of X-ray and X-ray imaging (radiography), Tesla proceeded to do his own experiments in X-ray imaging, developing a high energy single terminal vacuum tube of his own design that had no target ..."
+      }
+    },
+    {
+      "question": "What country is this teaching subject discussing?",
+      "answers": [
+        "United States"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 23,
+      "gold": {
+        "title": "Teacher",
+        "text": "This is true throughout most of the United States as well. However, alternative approaches for primary education do exist. One of these, sometimes referred to as a \"platoon\" system, involves placing a group of students together in one class that moves from ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "The way a teacher promotes the course they are teaching, the more the student will get out of the subject matter. The three most important aspects of teacher enthusiasm are enthusiasm about teaching, enthusiasm about the students, and enthusiasm about the ..."
+      }
+    },
+    {
+      "question": "What did Johann Eck call Luther?",
+      "answers": [
+        "Jan Hus",
+        "new Jan Hus"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "In January 1519, at Altenburg in Saxony, the papal nuncio Karl von Miltitz adopted a more conciliatory approach. Luther made certain concessions to the Saxon, who was a relative of the Elector, and promised to remain silent if his opponents did. The ..."
+      },
+      "top1": {
+        "title": "Martin Luther",
+        "text": "Johann Eck, speaking on behalf of the Empire as assistant of the Archbishop of Trier, presented Luther with copies of his writings laid out on a table and asked him if the books were his, and whether he stood by their contents. Luther confirmed he was their ..."
+      }
+    },
+    {
+      "question": "What was the cost of the other Super Bowl events in the San Francisco area?",
+      "answers": [
+        "$2 million"
+      ],
+      "type": "what",
+      "overlap": 0.14,
+      "gold_rank": 10,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "In addition, there are $2 million worth of other ancillary events, including a week-long event at the Santa Clara Convention Center, a beer, wine and food festival at Bellomy Field at Santa Clara University, and a pep rally. A professional fundraiser will aid ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "The league announced on October 16, 2012, that the two finalists were Sun Life Stadium and Levi's Stadium. The South Florida/Miami area has previously hosted the event 10 times (tied for most with New Orleans), with the most recent one being Super Bowl XLIV ..."
+      }
+    },
+    {
+      "question": "Where did Tesla go upon leaving Gospic?",
+      "answers": [
+        "Prague"
+      ],
+      "type": "where",
+      "overlap": 0.67,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "In January 1880, two of Tesla's uncles put together enough money to help him leave Gospi\u0107 for Prague where he was to study. Unfortunately, he arrived too late to enroll at Charles-Ferdinand University; he never studied Greek, a required subject; and he was ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "On 24 March 1879, Tesla was returned to Gospi\u0107 under police guard for not having a residence permit. On 17 April 1879, Milutin Tesla died at the age of 60 after contracting an unspecified illness (although some sources say that he died of a stroke). During ..."
+      }
+    },
+    {
+      "question": "How long was the broadcast delay the first time the series premiered?",
+      "answers": [
+        "eighty seconds",
+        "ten minutes"
+      ],
+      "type": "how",
+      "overlap": 0.5,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "It has been claimed that the transmission of the first episode was delayed by ten minutes due to extended news coverage of the assassination of US President John F. Kennedy the previous day; whereas in fact it went out after a delay of eighty seconds. The BBC ..."
+      },
+      "top1": {
+        "title": "American Broadcasting Company",
+        "text": "The 1960s would be marked by the rise of family-oriented series in an attempt by ABC to counterprogram its established competitors, but the decade was also marked by the network's gradual transition to color. On September 30, 1960, ABC premiered The ..."
+      }
+    },
+    {
+      "question": "Which company provides train service in Fresno?",
+      "answers": [
+        "Amtrak San Joaquins"
+      ],
+      "type": "which",
+      "overlap": 0.4,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Fresno, California",
+        "text": "Passenger rail service is provided by Amtrak San Joaquins. The main passenger rail station is the recently renovated historic Santa Fe Railroad Depot in Downtown Fresno. The Bakersfield-Stockton mainlines of the Burlington Northern Santa Fe Railway and Union ..."
+      },
+      "top1": {
+        "title": "Newcastle upon Tyne",
+        "text": "Train operator Virgin Trains East Coast provides a half-hourly frequency of trains to London King's Cross, with a journey time of about three hours, these services call at Durham, Darlington, York, Doncaster, Newark North Gate and Peterborough and north to ..."
+      }
+    },
+    {
+      "question": "From what country did the first person in space come from?",
+      "answers": [
+        "Soviet",
+        "Soviet Union"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Apollo program",
+        "text": "On April 12, 1961, Soviet cosmonaut Yuri Gagarin became the first person to fly in space, reinforcing American fears about being left behind in a technological competition with the Soviet Union. At a meeting of the US House Committee on Science and ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "The role of teacher is often formal and ongoing, carried out at a school or other place of formal education. In many countries, a person who wishes to become a teacher must first obtain specified professional qualifications or credentials from a university or ..."
+      }
+    },
+    {
+      "question": "What is the approximate turbine entry temperature of a gas turbine?",
+      "answers": [
+        "1500 \u00b0C"
+      ],
+      "type": "what",
+      "overlap": 0.8,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Steam engine",
+        "text": "One of the principal advantages the Rankine cycle holds over others is that during the compression stage relatively little work is required to drive the pump, the working fluid being in its liquid phase at this point. By condensing the fluid, the work ..."
+      },
+      "top1": {
+        "title": "Steam engine",
+        "text": "The efficiency of a Rankine cycle is usually limited by the working fluid. Without the pressure reaching supercritical levels for the working fluid, the temperature range the cycle can operate over is quite small; in steam turbines, turbine entry temperatures ..."
+      }
+    },
+    {
+      "question": "Who described Kublai's China to Europe?",
+      "answers": [
+        "Marco Polo"
+      ],
+      "type": "who",
+      "overlap": 0.25,
+      "gold_rank": 16,
+      "gold": {
+        "title": "Yuan dynasty",
+        "text": "Kublai Khan promoted commercial, scientific, and cultural growth. He supported the merchants of the Silk Road trade network by protecting the Mongol postal system, constructing infrastructure, providing loans that financed trade caravans, and encouraging the ..."
+      },
+      "top1": {
+        "title": "Yuan dynasty",
+        "text": "Kublai's government after 1262 was a compromise between preserving Mongol interests in China and satisfying the demands of his Chinese subjects. He instituted the reforms proposed by his Chinese advisers by centralizing the bureaucracy, expanding the ..."
+      }
+    },
+    {
+      "question": "About how many of the Asian population was Hmong?",
+      "answers": [
+        "a third",
+        "about a third"
+      ],
+      "type": "how_many",
+      "overlap": 1.0,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Fresno, California",
+        "text": "As of the census of 2000, there were 427,652 people, 140,079 households, and 97,915 families residing in the city. The population density was 4,097.9 people per square mile (1,582.2/km\u00b2). There were 149,025 housing units at an average density of 1,427.9 ..."
+      },
+      "top1": {
+        "title": "Fresno, California",
+        "text": "The \"West Side\" of Fresno, also often called \"Southwest Fresno\", is one of the oldest neighborhoods in the city. The neighborhood lies southwest of the 99 freeway (which divides it from Downtown Fresno), west of the 41 freeway and south of Nielsen Ave (or the ..."
+      }
+    },
+    {
+      "question": "How are the pyrenoid and thylakoids arranged?",
+      "answers": [
+        "groups of three",
+        "stacked in groups of three"
+      ],
+      "type": "how",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Chloroplast",
+        "text": "Euglenophytes are a group of common flagellated protists that contain chloroplasts derived from a green alga. Euglenophyte chloroplasts have three membranes\u2014it is thought that the membrane of the primary endosymbiont was lost, leaving the cyanobacterial ..."
+      },
+      "top1": {
+        "title": "Chloroplast",
+        "text": "There are two types of thylakoids\u2014granal thylakoids, which are arranged in grana, and stromal thylakoids, which are in contact with the stroma. Granal thylakoids are pancake-shaped circular disks about 300\u2013600 nanometers in diameter. Stromal thylakoids are ..."
+      }
+    },
+    {
+      "question": "What was the idealized value of imperialism?",
+      "answers": [
+        "idealism and philanthropy",
+        "philanthropy"
+      ],
+      "type": "what",
+      "overlap": 0.33,
+      "gold_rank": 22,
+      "gold": {
+        "title": "Imperialism",
+        "text": "In anglophone academic works, theories regarding imperialism are often based on the British experience. The term \"Imperialism\" was originally introduced into English in its present sense in the late 1870s by opponents of the allegedly aggressive and ..."
+      },
+      "top1": {
+        "title": "Force",
+        "text": "Newton's laws and Newtonian mechanics in general were first developed to describe how forces affect idealized point particles rather than three-dimensional objects. However, in real life, matter has extended structure and forces that act on one part of an ..."
+      }
+    },
+    {
+      "question": "What is the term for an Indian private school?",
+      "answers": [
+        "independent",
+        "independent schools"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 18,
+      "gold": {
+        "title": "Private school",
+        "text": "In India, private schools are called independent schools, but since some private schools receive financial aid from the government, it can be an aided or an unaided school. So, in a strict sense, a private school is an unaided independent school. For the ..."
+      },
+      "top1": {
+        "title": "Private school",
+        "text": "Religiously affiliated and denominational schools form a subcategory of private schools. Some such schools teach religious education, together with the usual academic subjects to impress their particular faith's beliefs and traditions in the students who ..."
+      }
+    },
+    {
+      "question": "What was Brown's job?",
+      "answers": [
+        "Western Union superintendent"
+      ],
+      "type": "what",
+      "overlap": 0.0,
+      "gold_rank": 101,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "In late 1886 Tesla met Alfred S. Brown, a Western Union superintendent, and New York attorney Charles F. Peck. The two men were experienced in setting up companies and promoting inventions and patents for financial gain. Based on Tesla's patents and other ..."
+      },
+      "top1": {
+        "title": "Economic inequality",
+        "text": "A job where there are many workers willing to work a large amount of time (high supply) competing for a job that few require (low demand) will result in a low wage for that job. This is because competition between workers drives down the wage. An example of ..."
+      }
+    },
+    {
+      "question": "What was the Genghis Khan's characteristic approach to religious diversity?",
+      "answers": [
+        "tolerant",
+        "tolerant of religions"
+      ],
+      "type": "what",
+      "overlap": 0.17,
+      "gold_rank": 14,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "Genghis Khan is credited with bringing the Silk Road under one cohesive political environment. This allowed increased communication and trade between the West, Middle East and Asia, thus expanding the horizons of all three cultural areas. Some historians have ..."
+      },
+      "top1": {
+        "title": "Genghis Khan",
+        "text": "In the early 1990s the memory of Genghis Khan with the Mongolian national identity has had a powerful revival partly because of his perception during the Mongolian People's Republic period. Genghis Khan became one of the central figures of the national ..."
+      }
+    },
+    {
+      "question": "What kind of problems are one of the main topics studied in computational complexity theory?",
+      "answers": [
+        "Decision",
+        "Decision problems"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 4,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "Decision problems are one of the central objects of study in computational complexity theory. A decision problem is a special type of computational problem whose answer is either yes or no, or alternately either 1 or 0. A decision problem can be viewed as a ..."
+      },
+      "top1": {
+        "title": "Computational complexity theory",
+        "text": "Closely related fields in theoretical computer science are analysis of algorithms and computability theory. A key distinction between analysis of algorithms and computational complexity theory is that the former is devoted to analyzing the amount of resources ..."
+      }
+    },
+    {
+      "question": "colonial rule would be considered what type of imperialism?",
+      "answers": [
+        "\"Formal imperialism",
+        "\"Formal imperialism\"",
+        "Formal"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Imperialism",
+        "text": "Imperialism is defined as \"A policy of extending a country\u2019s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often ..."
+      },
+      "top1": {
+        "title": "Imperialism",
+        "text": "The principles of imperialism are often generalizable to the policies and practices of the British Empire \"during the last generation, and proceeds rather by diagnosis than by historical description\". British imperialism often used the concept of Terra ..."
+      }
+    },
+    {
+      "question": "Cytokine TBF-B suppresses the activity of what cell types?",
+      "answers": [
+        "macrophages and lymphocytes"
+      ],
+      "type": "what",
+      "overlap": 0.57,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Immune system",
+        "text": "Clearly, some tumors evade the immune system and go on to become cancers. Tumor cells often have a reduced number of MHC class I molecules on their surface, thus avoiding detection by killer T cells. Some tumor cells also release products that inhibit the ..."
+      },
+      "top1": {
+        "title": "Immune system",
+        "text": "Helper T cells express T cell receptors (TCR) that recognize antigen bound to Class II MHC molecules. The MHC:antigen complex is also recognized by the helper cell's CD4 co-receptor, which recruits molecules inside the T cell (e.g., Lck) that are responsible ..."
+      }
+    },
+    {
+      "question": "Where did the first Huguenot colonists settle?",
+      "answers": [
+        "Cape of Good Hope",
+        "at the Cape of Good Hope",
+        "the Cape of Good Hope"
+      ],
+      "type": "where",
+      "overlap": 0.67,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Individual Huguenots settled at the Cape of Good Hope from as early as 1671 with the arrival of Fran\u00e7ois Villion (Viljoen). The first Huguenot to arrive at the Cape of Good Hope was however Maria de la Queillerie, wife of commander Jan van Riebeeck (and ..."
+      },
+      "top1": {
+        "title": "Huguenot",
+        "text": "Huguenot immigrants did not disperse or settle in different parts of the country, but rather, formed three societies or congregations; one in the city of New York, another 21 miles north of New York in a town which they named New Rochelle, and a third further ..."
+      }
+    },
+    {
+      "question": "In what month and year did the Apollo 11 mission occur?",
+      "answers": [
+        "July",
+        "July 1969",
+        "July 20, 1969"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Apollo program",
+        "text": "The G mission was achieved on Apollo 11 in July 1969 by an all-Gemini veteran crew consisting of Neil Armstrong, Michael Collins and Buzz Aldrin. Armstrong and Aldrin performed the first landing at the Sea of Tranquility at 20:17:40 UTC on July 20, 1969. They ..."
+      },
+      "top1": {
+        "title": "Apollo program",
+        "text": "In 2008, Japan Aerospace Exploration Agency's SELENE probe observed evidence of the halo surrounding the Apollo 15 Lunar Module blast crater while orbiting above the lunar surface. In 2009, NASA's robotic Lunar Reconnaissance Orbiter, while orbiting 50 ..."
+      }
+    },
+    {
+      "question": "What site is located in the San Francisco Bay Area?",
+      "answers": [
+        "Levi's Stadium"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "On May 21, 2013, NFL owners at their spring meetings in Boston voted and awarded the game to Levi's Stadium. The $1.2 billion stadium opened in 2014. It is the first Super Bowl held in the San Francisco Bay Area since Super Bowl XIX in 1985, and the first in ..."
+      }
+    },
+    {
+      "question": "How do platyctenids reproduce?",
+      "answers": [
+        "internal fertilization",
+        "internal fertilization and keep the eggs in brood chambers until they hatch."
+      ],
+      "type": "how",
+      "overlap": 0.5,
+      "gold_rank": 5,
+      "gold": {
+        "title": "Ctenophora",
+        "text": "Almost all species are hermaphrodites, in other words they function as both males and females at the same time \u2013 except that in two species of the genus Ocryopsis individuals remain of the same single sex all their lives. The gonads are located in the parts ..."
+      },
+      "top1": {
+        "title": "Chloroplast",
+        "text": "Chloroplasts are highly dynamic\u2014they circulate and are moved around within plant cells, and occasionally pinch in two to reproduce. Their behavior is strongly influenced by environmental factors like light color and intensity. Chloroplasts, like mitochondria, ..."
+      }
+    },
+    {
+      "question": "Whose thesis states that the solution to a problem is solvable with reasonable resources assuming it allows for a polynomial time algorithm?",
+      "answers": [
+        "Cobham",
+        "Cobham's",
+        "Cobham's thesis"
+      ],
+      "type": "whose",
+      "overlap": 0.5,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "If the input size is n, the time taken can be expressed as a function of n. Since the time taken on different inputs of the same size can be different, the worst-case time complexity T(n) is defined to be the maximum time taken over all inputs of size n. If ..."
+      },
+      "top1": {
+        "title": "Computational complexity theory",
+        "text": "But bounding the computation time above by some concrete function f(n) often yields complexity classes that depend on the chosen machine model. For instance, the language {xx | x is any binary string} can be solved in linear time on a multi-tape Turing ..."
+      }
+    },
+    {
+      "question": "In what compound is oxygen found in small amounts in the atmosphere?",
+      "answers": [
+        "carbon dioxide"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Oxygen",
+        "text": "Oxygen is present in the atmosphere in trace quantities in the form of carbon dioxide (CO\n2). The Earth's crustal rock is composed in large part of oxides of silicon (silica SiO\n2, as found in granite and quartz), aluminium (aluminium oxide Al\n2O\n3, in ..."
+      },
+      "top1": {
+        "title": "Oxygen",
+        "text": "Oxygen is a chemical element with symbol O and atomic number 8. It is a member of the chalcogen group on the periodic table and is a highly reactive nonmetal and oxidizing agent that readily forms compounds (notably oxides) with most elements. By mass, oxygen ..."
+      }
+    },
+    {
+      "question": "What was Jacksonville referred to as after the consolidation?",
+      "answers": [
+        "\"Bold New City of the South\"",
+        "Bold New City of the South",
+        "Consolidated City of Jacksonville"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Jacksonville, Florida",
+        "text": "When a consolidation referendum was held in 1967, voters approved the plan. On October 1, 1968, the governments merged to create the Consolidated City of Jacksonville. Fire, police, health & welfare, recreation, public works, and housing & urban development ..."
+      },
+      "top1": {
+        "title": "Jacksonville, Florida",
+        "text": "Jacksonville is the largest city by population in the U.S. state of Florida, and the largest city by area in the contiguous United States. It is the county seat of Duval County, with which the city government consolidated in 1968. Consolidation gave ..."
+      }
+    },
+    {
+      "question": "Who aide the Reich in Germany in antisemitism?",
+      "answers": [
+        "German Lutheran clergy and theologians",
+        "Luther",
+        "Lutheran clergy and theologians"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "Other scholars argue that, even if his views were merely anti-Judaic\u2014that is, opposed to Judaism and its adherence rather than the Jews as an ethnic group\u2014their violence lent a new element to the standard Christian suspicion of Judaism. Ronald Berger writes ..."
+      },
+      "top1": {
+        "title": "Martin Luther",
+        "text": "Luther was the most widely read author of his generation, and within Germany he acquired the status of a prophet. According to the prevailing view among historians, his anti-Jewish rhetoric contributed significantly to the development of antisemitism in ..."
+      }
+    },
+    {
+      "question": "What did Kublai do to prevent famines?",
+      "answers": [
+        "granaries were ordered built",
+        "granaries were ordered built throughout the empire"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Yuan dynasty",
+        "text": "The Yuan undertook extensive public works. Among Kublai Khan's top engineers and scientists was the astronomer Guo Shoujing, who was tasked with many public works projects and helped the Yuan reform the lunisolar calendar to provide an accuracy of 365.2425 ..."
+      },
+      "top1": {
+        "title": "Yuan dynasty",
+        "text": "The final years of the Yuan dynasty were marked by struggle, famine, and bitterness among the populace. In time, Kublai Khan's successors lost all influence on other Mongol lands across Asia, while the Mongols beyond the Middle Kingdom saw them as too ..."
+      }
+    },
+    {
+      "question": "When were the Normans in Normandy?",
+      "answers": [
+        "10th and 11th centuries",
+        "in the 10th and 11th centuries"
+      ],
+      "type": "when",
+      "overlap": 1.0,
+      "gold_rank": 6,
+      "gold": {
+        "title": "Normans",
+        "text": "The Normans (Norman: Nourmands; French: Normands; Latin: Normanni) were the people who in the 10th and 11th centuries gave their name to Normandy, a region in France. They were descended from Norse (\"Norman\" comes from \"Norseman\") raiders and pirates from ..."
+      },
+      "top1": {
+        "title": "Normans",
+        "text": "The Normans thereafter adopted the growing feudal doctrines of the rest of France, and worked them into a functional hierarchical system in both Normandy and in England. The new Norman rulers were culturally and ethnically distinct from the old French ..."
+      }
+    },
+    {
+      "question": "What church money collector said that the sould would spring from purgatory through monetary donations?",
+      "answers": [
+        "Johann Tetzel",
+        "Tetzel"
+      ],
+      "type": "what",
+      "overlap": 0.11,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "Luther objected to a saying attributed to Johann Tetzel that \"As soon as the coin in the coffer rings, the soul from purgatory (also attested as 'into heaven') springs.\""
+      },
+      "top1": {
+        "title": "University of Chicago",
+        "text": "The University of Chicago was created and incorporated as a coeducational, secular institution in 1890 by the American Baptist Education Society and a donation from oil magnate and philanthropist John D. Rockefeller on land donated by Marshall Field. While ..."
+      }
+    },
+    {
+      "question": "What chemical element was the cause of the Apollo 1 disastrous outcome?",
+      "answers": [
+        "pure O"
+      ],
+      "type": "what",
+      "overlap": 0.29,
+      "gold_rank": 14,
+      "gold": {
+        "title": "Oxygen",
+        "text": "Concentrated O\n2 will allow combustion to proceed rapidly and energetically. Steel pipes and storage vessels used to store and transmit both gaseous and liquid oxygen will act as a fuel; and therefore the design and manufacture of O\n2 systems requires special ..."
+      },
+      "top1": {
+        "title": "Oxygen",
+        "text": "Oxygen is the most abundant chemical element by mass in the Earth's biosphere, air, sea and land. Oxygen is the third most abundant chemical element in the universe, after hydrogen and helium. About 0.9% of the Sun's mass is oxygen. Oxygen constitutes 49.2% ..."
+      }
+    },
+    {
+      "question": "Who headlined the Super Bowl 50 halftime show?",
+      "answers": [
+        "Coldplay",
+        "Coldplay."
+      ],
+      "type": "who",
+      "overlap": 0.8,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "In late November 2015, reports surfaced stating that \"multiple acts\" would perform during the halftime show. On December 3, the league confirmed that the show would be headlined by the British rock group Coldplay. On January 7, 2016, Pepsi confirmed to the ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "CBS broadcast Super Bowl 50 in the U.S., and charged an average of $5 million for a 30-second commercial during the game. The Super Bowl 50 halftime show was headlined by the British rock group Coldplay with special guest performers Beyonc\u00e9 and Bruno Mars, ..."
+      }
+    },
+    {
+      "question": "What was Tesla's fathers occupation?",
+      "answers": [
+        "Serbian Orthodox priest",
+        "priest"
+      ],
+      "type": "what",
+      "overlap": 0.67,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla was born on 10 July [O.S. 28 June] 1856 into a Serb family in the village of Smiljan, Austrian Empire (modern-day Croatia). His father, Milutin Tesla, was a Serbian Orthodox priest. Tesla's mother, \u0110uka Tesla (n\u00e9e Mandi\u0107), whose father was also an ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "In 1873, Tesla returned to his birthtown, Smiljan. Shortly after he arrived, Tesla contracted cholera; he was bedridden for nine months and was near death multiple times. Tesla's father, in a moment of despair, promised to send him to the best engineering ..."
+      }
+    },
+    {
+      "question": "Who did Peyton Manning play for as a rookie?",
+      "answers": [
+        "Colts",
+        "Indianapolis Colts",
+        "the Indianapolis Colts"
+      ],
+      "type": "who",
+      "overlap": 0.75,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "Following their loss in the divisional round of the previous season's playoffs, the Denver Broncos underwent numerous coaching changes, including a mutual parting with head coach John Fox (who had won four divisional championships in his four years as Broncos ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "Peyton Manning became the first quarterback ever to lead two different teams to multiple Super Bowls. He is also the oldest quarterback ever to play in a Super Bowl at age 39. The past record was held by John Elway, who led the Broncos to victory in Super ..."
+      }
+    },
+    {
+      "question": "In what year was the Alan Turing's definitional model of a computing device received?",
+      "answers": [
+        "1936"
+      ],
+      "type": "what",
+      "overlap": 0.12,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "Before the actual research explicitly devoted to the complexity of algorithmic problems started off, numerous foundations were laid out by various researchers. Most influential among these was the definition of Turing machines by Alan Turing in 1936, which ..."
+      },
+      "top1": {
+        "title": "Computational complexity theory",
+        "text": "A Turing machine is a mathematical model of a general computing machine. It is a theoretical device that manipulates symbols contained on a strip of tape. Turing machines are not intended as a practical computing technology, but rather as a thought experiment ..."
+      }
+    },
+    {
+      "question": "What did this agreement do?",
+      "answers": [
+        "granted the Huguenots substantial religious, political and military autonomy"
+      ],
+      "type": "what",
+      "overlap": 0.0,
+      "gold_rank": 101,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Huguenot numbers peaked near an estimated two million by 1562, concentrated mainly in the southern and central parts of France, about one-eighth the number of French Catholics. As Huguenots gained influence and more openly displayed their faith, Catholic ..."
+      },
+      "top1": {
+        "title": "Sky (United Kingdom)",
+        "text": "The agreements include fixed annual carriage fees of \u00a330m for the channels with both channel suppliers able to secure additional capped payments if their channels meet certain performance-related targets. Currently there is no indication as to whether the new ..."
+      }
+    },
+    {
+      "question": "What are three examples of complexity classes associated with definitions established by probabilistic Turing machines?",
+      "answers": [
+        "BPP, ZPP and RP"
+      ],
+      "type": "what",
+      "overlap": 0.56,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "Other important complexity classes include BPP, ZPP and RP, which are defined using probabilistic Turing machines; AC and NC, which are defined using Boolean circuits; and BQP and QMA, which are defined using quantum Turing machines. #P is an important ..."
+      },
+      "top1": {
+        "title": "Computational complexity theory",
+        "text": "Many types of Turing machines are used to define complexity classes, such as deterministic Turing machines, probabilistic Turing machines, non-deterministic Turing machines, quantum Turing machines, symmetric Turing machines and alternating Turing machines. ..."
+      }
+    },
+    {
+      "question": "What sort of waves did he claim to observe?",
+      "answers": [
+        "stationary",
+        "stationary waves"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 11,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "Tesla investigated atmospheric electricity, observing lightning signals via his receivers. He stated that he observed stationary waves during this time. The great distances and the nature of what Tesla was detecting from lightning storms confirmed his belief ..."
+      },
+      "top1": {
+        "title": "Computational complexity theory",
+        "text": "For example, consider the deterministic sorting algorithm quicksort. This solves the problem of sorting a list of integers that is given as the input. The worst-case is when the input is sorted or sorted in reverse order, and the algorithm takes time O(n2) ..."
+      }
+    },
+    {
+      "question": "In the wake of the Jacksonville fire, what did the Florida Governor do?",
+      "answers": [
+        "declare martial law",
+        "declare martial law and sent the state militia to maintain order"
+      ],
+      "type": "what",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Jacksonville, Florida",
+        "text": "On May 3, 1901, downtown Jacksonville was ravaged by a fire that started as a kitchen fire. Spanish moss at a nearby mattress factory was quickly engulfed in flames and enabling the fire to spread rapidly. In just eight hours, it swept through 146 city ..."
+      },
+      "top1": {
+        "title": "Jacksonville, Florida",
+        "text": "Jacksonville is in the First Coast region of northeast Florida and is centered on the banks of the St. Johns River, about 25 miles (40 km) south of the Georgia state line and about 340 miles (550 km) north of Miami. The Jacksonville Beaches communities are ..."
+      }
+    },
+    {
+      "question": "If two integers are multiplied and output a value, what is this expression set called?",
+      "answers": [
+        "set of triples",
+        "the set of triples (a, b, c) such that the relation a \u00d7 b = c holds",
+        "triple"
+      ],
+      "type": "what",
+      "overlap": 0.29,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "It is tempting to think that the notion of function problems is much richer than the notion of decision problems. However, this is not really the case, since function problems can be recast as decision problems. For example, the multiplication of two integers ..."
+      },
+      "top1": {
+        "title": "Prime number",
+        "text": "In particular, this norm gets smaller when a number is multiplied by p, in sharp contrast to the usual absolute value (also referred to as the infinite prime). While completing Q (roughly, filling the gaps) with respect to the absolute value yields the field ..."
+      }
+    },
+    {
+      "question": "What is the Roman numeral for 50?",
+      "answers": [
+        "L",
+        "L."
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "On June 4, 2014, the NFL announced that the practice of branding Super Bowl games with Roman numerals, a practice established at Super Bowl V, would be temporarily suspended, and that the game would be named using Arabic numerals as Super Bowl 50 as opposed ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conference (AFC) champion Denver Broncos defeated the National Football Conference (NFC) champion Carolina ..."
+      }
+    },
+    {
+      "question": "How many games did the Panthers lose in the regular season before Super Bowl 50?",
+      "answers": [
+        "1",
+        "one"
+      ],
+      "type": "how_many",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "For the third straight season, the number one seeds from both conferences met in the Super Bowl. The Carolina Panthers became one of only ten teams to have completed a regular season with only one loss, and one of only six teams to have acquired a 15\u20131 ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "The Panthers finished the regular season with a 15\u20131 record, and quarterback Cam Newton was named the NFL Most Valuable Player (MVP). They defeated the Arizona Cardinals 49\u201315 in the NFC Championship Game and advanced to their second Super Bowl appearance ..."
+      }
+    },
+    {
+      "question": "What is the southern region where protestants are concentrated?",
+      "answers": [
+        "C\u00e9vennes",
+        "C\u00e9vennes mountain region"
+      ],
+      "type": "where",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Approximately one million Protestants in modern France represent some 2% of its population. Most are concentrated in Alsace in northeast France and the C\u00e9vennes mountain region in the south, who still regard themselves as Huguenots to this day.[citation ..."
+      },
+      "top1": {
+        "title": "Southern California",
+        "text": "As of the 2010 United States Census, southern California has a population of 22,680,010. Despite a reputation for high growth rates, southern California's rate grew less than the state average of 10.0% in the 2000s as California's growth became concentrated ..."
+      }
+    },
+    {
+      "question": "What percentage of farmland grows wheat?",
+      "answers": [
+        "50%"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Victoria (Australia)",
+        "text": "More than 26,000 square kilometres (10,000 sq mi) of Victorian farmland are sown for grain, mostly in the state's west. More than 50% of this area is sown for wheat, 33% for barley and 7% for oats. A further 6,000 square kilometres (2,300 sq mi) is sown for ..."
+      },
+      "top1": {
+        "title": "Victoria (Australia)",
+        "text": "During 2003\u201304, the gross value of Victorian agricultural production increased by 17% to $8.7 billion. This represented 24% of national agricultural production total gross value. As of 2004, an estimated 32,463 farms occupied around 136,000 square kilometres ..."
+      }
+    },
+    {
+      "question": "Though unkown, what are the most commonly ascribed attributes of L in relation to P",
+      "answers": [
+        "contained in P or equal to P.",
+        "strictly contained in P or equal to P"
+      ],
+      "type": "what",
+      "overlap": 0.29,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Computational complexity theory",
+        "text": "Similarly, it is not known if L (the set of all problems that can be solved in logarithmic space) is strictly contained in P or equal to P. Again, there are many complexity classes between the two, such as NL and NC, and it is not known if they are distinct ..."
+      },
+      "top1": {
+        "title": "Newcastle upon Tyne",
+        "text": "Newcastle upon Tyne (RP: i/\u02ccnju\u02d0k\u0251\u02d0s\u0259l \u0259\u02ccp\u0252n \u02c8ta\u026an/; Locally: i/nju\u02d0\u02cck\u00e6s\u0259l \u0259\u02ccp\u0259n \u02c8ta\u026an/), commonly known as Newcastle, is a city in Tyne and Wear, North East England, 103 miles (166 km) south of Edinburgh and 277 miles (446 km) north of London on the northern ..."
+      }
+    },
+    {
+      "question": "In May 2002, where would you go to address the Parliament?",
+      "answers": [
+        "University of Aberdeen",
+        "the University of Aberdeen"
+      ],
+      "type": "where",
+      "overlap": 0.67,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Scottish Parliament",
+        "text": "Whilst the permanent building at Holyrood was being constructed, the Parliament's temporary home was the General Assembly Hall of the Church of Scotland on the Royal Mile in Edinburgh. Official photographs and television interviews were held in the courtyard ..."
+      },
+      "top1": {
+        "title": "Scottish Parliament",
+        "text": "The first item of business on Wednesdays is usually Time for Reflection, at which a speaker addresses members for up to four minutes, sharing a perspective on issues of faith. This contrasts with the formal style of \"Prayers\", which is the first item of ..."
+      }
+    },
+    {
+      "question": "Who conceptualized the piston?",
+      "answers": [
+        "Papin"
+      ],
+      "type": "who",
+      "overlap": 0.5,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Steam engine",
+        "text": "The first commercially successful true engine, in that it could generate power and transmit it to a machine, was the atmospheric engine, invented by Thomas Newcomen around 1712. It was an improvement over Savery's steam pump, using a piston as proposed by ..."
+      },
+      "top1": {
+        "title": "Steam engine",
+        "text": "In most reciprocating piston engines, the steam reverses its direction of flow at each stroke (counterflow), entering and exhausting from the cylinder by the same port. The complete engine cycle occupies one rotation of the crank and two piston strokes; the ..."
+      }
+    },
+    {
+      "question": "How many people live in the greater metropolitan area?",
+      "answers": [
+        "2.666 million",
+        "2.666 million residents"
+      ],
+      "type": "how_many",
+      "overlap": 0.6,
+      "gold_rank": 3,
+      "gold": {
+        "title": "Warsaw",
+        "text": "Warsaw (Polish: Warszawa [var\u02c8\u0282ava] ( listen); see also other names) is the capital and largest city of Poland. It stands on the Vistula River in east-central Poland, roughly 260 kilometres (160 mi) from the Baltic Sea and 300 kilometres (190 mi) from the ..."
+      },
+      "top1": {
+        "title": "Southern California",
+        "text": "Southern California includes the heavily built-up urban area stretching along the Pacific coast from Ventura, through the Greater Los Angeles Area and the Inland Empire, and down to Greater San Diego. Southern California's population encompasses seven ..."
+      }
+    },
+    {
+      "question": "How many Pro Bowlers were on the Panthers offense?",
+      "answers": [
+        "six"
+      ],
+      "type": "how_many",
+      "overlap": 0.75,
+      "gold_rank": 2,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "The Panthers offense, which led the NFL in scoring (500 points), was loaded with talent, boasting six Pro Bowl selections. Pro Bowl quarterback Cam Newton had one of his best seasons, throwing for 3,837 yards and rushing for 636, while recording a career-high ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "The Panthers defense gave up just 308 points, ranking sixth in the league, while also leading the NFL in interceptions with 24 and boasting four Pro Bowl selections. Pro Bowl defensive tackle Kawann Short led the team in sacks with 11, while also forcing ..."
+      }
+    }
+  ],
+  "rerank_fixed": [
+    {
+      "question": "Who would Begter have married when he came of age?",
+      "answers": [
+        "Hoelun",
+        "Temujin's mother"
+      ],
+      "type": "who",
+      "overlap": 0.25,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Genghis Khan",
+        "text": "For the next several years, Hoelun and her children lived in poverty, surviving primarily on wild fruits and ox carcasses, marmots, and other small game killed by Tem\u00fcjin and his brothers. Begter, Temujin's older half-brother, began to exercise the power of ..."
+      },
+      "top1": {
+        "title": "Genghis Khan",
+        "text": "For the next several years, Hoelun and her children lived in poverty, surviving primarily on wild fruits and ox carcasses, marmots, and other small game killed by Tem\u00fcjin and his brothers. Begter, Temujin's older half-brother, began to exercise the power of ..."
+      },
+      "baseline_rank": 6
+    },
+    {
+      "question": "What ctenophore was accidentally introduced into The Black Sea?",
+      "answers": [
+        "Mnemiopsis"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Ctenophora",
+        "text": "Ctenophores may be abundant during the summer months in some coastal locations, but in other places they are uncommon and difficult to find. In bays where they occur in very high numbers, predation by ctenophores may control the populations of small ..."
+      },
+      "top1": {
+        "title": "Ctenophora",
+        "text": "Ctenophores may be abundant during the summer months in some coastal locations, but in other places they are uncommon and difficult to find. In bays where they occur in very high numbers, predation by ctenophores may control the populations of small ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is another term used for year 13?",
+      "answers": [
+        "upper sixth"
+      ],
+      "type": "what",
+      "overlap": 0.75,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Private school",
+        "text": "The secondary level includes schools offering years 7 through 12 (year twelve is known as lower sixth) and year 13 (upper sixth). This category includes university-preparatory schools or \"prep schools\", boarding schools and day schools. Tuition at private ..."
+      },
+      "top1": {
+        "title": "Private school",
+        "text": "The secondary level includes schools offering years 7 through 12 (year twelve is known as lower sixth) and year 13 (upper sixth). This category includes university-preparatory schools or \"prep schools\", boarding schools and day schools. Tuition at private ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Where was Austrian Polytechnic located?",
+      "answers": [
+        "Graz, Austria",
+        "in Graz, Austria"
+      ],
+      "type": "where",
+      "overlap": 0.67,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Nikola Tesla",
+        "text": "In 1875, Tesla enrolled at Austrian Polytechnic in Graz, Austria, on a Military Frontier scholarship. During his first year, Tesla never missed a lecture, earned the highest grades possible, passed nine exams (nearly twice as many required), started a Serbian ..."
+      },
+      "top1": {
+        "title": "Nikola Tesla",
+        "text": "In 1875, Tesla enrolled at Austrian Polytechnic in Graz, Austria, on a Military Frontier scholarship. During his first year, Tesla never missed a lecture, earned the highest grades possible, passed nine exams (nearly twice as many required), started a Serbian ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is the longest river in Germany?",
+      "answers": [
+        "Rhine",
+        "The Rhine"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Rhine",
+        "text": "The Rhine is the longest river in Germany. It is here that the Rhine encounters some more of its main tributaries, such as the Neckar, the Main and, later, the Moselle, which contributes an average discharge of more than 300 m3/s (11,000 cu ft/s). ..."
+      },
+      "top1": {
+        "title": "Rhine",
+        "text": "The Rhine is the longest river in Germany. It is here that the Rhine encounters some more of its main tributaries, such as the Neckar, the Main and, later, the Moselle, which contributes an average discharge of more than 300 m3/s (11,000 cu ft/s). ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is the shortened name of the annual yacht race that takes place?",
+      "answers": [
+        "Transpac"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Southern California",
+        "text": "Southern California is also home to a large home grown surf and skateboard culture. Companies such as Volcom, Quiksilver, No Fear, RVCA, and Body Glove are all headquartered here. Professional skateboarder Tony Hawk, professional surfers Rob Machado, Tim ..."
+      },
+      "top1": {
+        "title": "Southern California",
+        "text": "Southern California is also home to a large home grown surf and skateboard culture. Companies such as Volcom, Quiksilver, No Fear, RVCA, and Body Glove are all headquartered here. Professional skateboarder Tony Hawk, professional surfers Rob Machado, Tim ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is the full official city name of Warsaw?",
+      "answers": [
+        "miasto sto\u0142eczne Warszawa"
+      ],
+      "type": "what",
+      "overlap": 1.0,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Warsaw",
+        "text": "Warsaw's name in the Polish language is Warszawa, approximately /v\u0251\u02d0r\u02c8\u0283\u0251\u02d0v\u0259/ (also formerly spelled Warszewa and Warszowa), meaning \"belonging to Warsz\", Warsz being a shortened form of the masculine name of Slavic origin Warcis\u0142aw; see also etymology of ..."
+      },
+      "top1": {
+        "title": "Warsaw",
+        "text": "Warsaw's name in the Polish language is Warszawa, approximately /v\u0251\u02d0r\u02c8\u0283\u0251\u02d0v\u0259/ (also formerly spelled Warszewa and Warszowa), meaning \"belonging to Warsz\", Warsz being a shortened form of the masculine name of Slavic origin Warcis\u0142aw; see also etymology of ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "When did Pope Leo X  excommunicate Luther?",
+      "answers": [
+        "3 January 1521"
+      ],
+      "type": "when",
+      "overlap": 0.8,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Martin Luther",
+        "text": "On 15 June 1520, the Pope warned Luther with the papal bull (edict) Exsurge Domine that he risked excommunication unless he recanted 41 sentences drawn from his writings, including the 95 Theses, within 60 days. That autumn, Johann Eck proclaimed the bull in ..."
+      },
+      "top1": {
+        "title": "Martin Luther",
+        "text": "On 15 June 1520, the Pope warned Luther with the papal bull (edict) Exsurge Domine that he risked excommunication unless he recanted 41 sentences drawn from his writings, including the 95 Theses, within 60 days. That autumn, Johann Eck proclaimed the bull in ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "How many kilometers is Warsaw from the Carpathian Mountains?",
+      "answers": [
+        "300",
+        "about 300"
+      ],
+      "type": "how_many",
+      "overlap": 0.75,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Warsaw",
+        "text": "Warsaw lies in east-central Poland about 300 km (190 mi) from the Carpathian Mountains and about 260 km (160 mi) from the Baltic Sea, 523 km (325 mi) east of Berlin, Germany. The city straddles the Vistula River. It is located in the heartland of the Masovian ..."
+      },
+      "top1": {
+        "title": "Warsaw",
+        "text": "Warsaw lies in east-central Poland about 300 km (190 mi) from the Carpathian Mountains and about 260 km (160 mi) from the Baltic Sea, 523 km (325 mi) east of Berlin, Germany. The city straddles the Vistula River. It is located in the heartland of the Masovian ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is Jacksonville's hottest recorded temperature?",
+      "answers": [
+        "104 \u00b0F"
+      ],
+      "type": "what",
+      "overlap": 0.5,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Jacksonville, Florida",
+        "text": "Mean monthly temperatures range from around 53 F in January to 82 F in July. High temperatures average 64 to 92 \u00b0F (18 to 33 \u00b0C) throughout the year. High heat indices are common for the summer months in the area, with indices above 110 \u00b0F (43.3 \u00b0C) possible. ..."
+      },
+      "top1": {
+        "title": "Jacksonville, Florida",
+        "text": "Mean monthly temperatures range from around 53 F in January to 82 F in July. High temperatures average 64 to 92 \u00b0F (18 to 33 \u00b0C) throughout the year. High heat indices are common for the summer months in the area, with indices above 110 \u00b0F (43.3 \u00b0C) possible. ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "How were Huguenot settlers assimilated into North American society at large?",
+      "answers": [
+        "adapted quickly and often married outside their immediate French communities",
+        "married outside their immediate French communities"
+      ],
+      "type": "how",
+      "overlap": 0.43,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Huguenot",
+        "text": "Most of the Huguenot congregations (or individuals) in North America eventually affiliated with other Protestant denominations with more numerous members. The Huguenots adapted quickly and often married outside their immediate French communities, which led to ..."
+      },
+      "top1": {
+        "title": "Huguenot",
+        "text": "Most of the Huguenot congregations (or individuals) in North America eventually affiliated with other Protestant denominations with more numerous members. The Huguenots adapted quickly and often married outside their immediate French communities, which led to ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Which country's invasion show the insecurity of the Middle East?",
+      "answers": [
+        "Afghanistan",
+        "USSR",
+        "USSR's"
+      ],
+      "type": "which",
+      "overlap": 0.4,
+      "gold_rank": 1,
+      "gold": {
+        "title": "1973 oil crisis",
+        "text": "The USSR's invasion of Afghanistan was only one sign of insecurity in the region, also marked by increased American weapons sales, technology, and outright military presence. Saudi Arabia and Iran became increasingly dependent on American security assurances ..."
+      },
+      "top1": {
+        "title": "1973 oil crisis",
+        "text": "The USSR's invasion of Afghanistan was only one sign of insecurity in the region, also marked by increased American weapons sales, technology, and outright military presence. Saudi Arabia and Iran became increasingly dependent on American security assurances ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "How many rows of combs are there?",
+      "answers": [
+        "eight",
+        "eight rows"
+      ],
+      "type": "how_many",
+      "overlap": 1.0,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Ctenophora",
+        "text": "There are eight rows of combs that run from near the mouth to the opposite end, and are spaced evenly round the body. The \"combs\" beat in a metachronal rhythm rather like that of a Mexican wave. From each balancer in the statocyst a ciliary groove runs out ..."
+      },
+      "top1": {
+        "title": "Ctenophora",
+        "text": "There are eight rows of combs that run from near the mouth to the opposite end, and are spaced evenly round the body. The \"combs\" beat in a metachronal rhythm rather like that of a Mexican wave. From each balancer in the statocyst a ciliary groove runs out ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What countries are used as an example of harsher discipline with successful education?",
+      "answers": [
+        "East Asia",
+        "countries\u2014in East Asia"
+      ],
+      "type": "what",
+      "overlap": 0.43,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Teacher",
+        "text": "Whilst this is the consensus viewpoint amongst the majority of academics, some teachers and parents advocate a more assertive and confrontational style of discipline.[citation needed] Such individuals claim that many problems with modern schooling stem from ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "Whilst this is the consensus viewpoint amongst the majority of academics, some teachers and parents advocate a more assertive and confrontational style of discipline.[citation needed] Such individuals claim that many problems with modern schooling stem from ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What is the last name of the player who bumped the ball away from Manning in the fourth quarter of Super Bowl 50?",
+      "answers": [
+        "Ealy"
+      ],
+      "type": "who",
+      "overlap": 0.4,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "There would be no more scoring in the third quarter, but early in the fourth, the Broncos drove to the Panthers 41-yard line. On the next play, Ealy knocked the ball out of Manning's hand as he was winding up for a pass, and then recovered it for Carolina on ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "There would be no more scoring in the third quarter, but early in the fourth, the Broncos drove to the Panthers 41-yard line. On the next play, Ealy knocked the ball out of Manning's hand as he was winding up for a pass, and then recovered it for Carolina on ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "The Art Deco style of glassware is represented by which artist?",
+      "answers": [
+        "Ren\u00e9 Lalique"
+      ],
+      "type": "which",
+      "overlap": 0.83,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Victoria and Albert Museum",
+        "text": "The glass collection covers 4000 years of glass making, and has over 6000 items from Africa, Britain, Europe, America and Asia. The earliest glassware on display comes from Ancient Egypt and continues through the Ancient Roman, Medieval, Renaissance covering ..."
+      },
+      "top1": {
+        "title": "Victoria and Albert Museum",
+        "text": "The glass collection covers 4000 years of glass making, and has over 6000 items from Africa, Britain, Europe, America and Asia. The earliest glassware on display comes from Ancient Egypt and continues through the Ancient Roman, Medieval, Renaissance covering ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What was the black death originally blamed on?",
+      "answers": [
+        "the heavens"
+      ],
+      "type": "what",
+      "overlap": 0.25,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Black Death",
+        "text": "Medical knowledge had stagnated during the Middle Ages. The most authoritative account at the time came from the medical faculty in Paris in a report to the king of France that blamed the heavens, in the form of a conjunction of three planets in 1345 that ..."
+      },
+      "top1": {
+        "title": "Black Death",
+        "text": "Medical knowledge had stagnated during the Middle Ages. The most authoritative account at the time came from the medical faculty in Paris in a report to the king of France that blamed the heavens, in the form of a conjunction of three planets in 1345 that ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What was the final score for Super Bowl XXXIII?",
+      "answers": [
+        "34\u201319"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Super Bowl 50",
+        "text": "As the designated home team in the annual rotation between AFC and NFC teams, the Broncos elected to wear their road white jerseys with matching white pants. Elway stated, \"We've had Super Bowl success in our white uniforms.\" The Broncos last wore matching ..."
+      },
+      "top1": {
+        "title": "Super Bowl 50",
+        "text": "As the designated home team in the annual rotation between AFC and NFC teams, the Broncos elected to wear their road white jerseys with matching white pants. Elway stated, \"We've had Super Bowl success in our white uniforms.\" The Broncos last wore matching ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Thoreau argues that usually majority rules but their views collectively are sometimes?",
+      "answers": [
+        "not necessarily right",
+        "the will of elite politicians"
+      ],
+      "type": "other",
+      "overlap": 0.29,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Civil disobedience",
+        "text": "However, this definition is disputed by Thoreau's political philosophy pitching the conscience vs. the collective. The individual is the final judge of right and wrong. More than this, since only individuals act, only individuals can act unjustly. When the ..."
+      },
+      "top1": {
+        "title": "Civil disobedience",
+        "text": "However, this definition is disputed by Thoreau's political philosophy pitching the conscience vs. the collective. The individual is the final judge of right and wrong. More than this, since only individuals act, only individuals can act unjustly. When the ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Which comedian did a parody where a Dalek appears?",
+      "answers": [
+        "Spike Milligan"
+      ],
+      "type": "where",
+      "overlap": 0.5,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Doctor Who",
+        "text": "Doctor Who has been satirised and spoofed on many occasions by comedians including Spike Milligan (a Dalek invades his bathroom \u2014 Milligan, naked, hurls a soap sponge at it) and Lenny Henry. Jon Culshaw frequently impersonates the Fourth Doctor in the BBC ..."
+      },
+      "top1": {
+        "title": "Doctor Who",
+        "text": "Doctor Who has been satirised and spoofed on many occasions by comedians including Spike Milligan (a Dalek invades his bathroom \u2014 Milligan, naked, hurls a soap sponge at it) and Lenny Henry. Jon Culshaw frequently impersonates the Fourth Doctor in the BBC ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What was an additional projected effect of the attempted reform?",
+      "answers": [
+        "this would have also produced a single constitutional document",
+        "would have also produced a single constitutional document"
+      ],
+      "type": "what",
+      "overlap": 0.4,
+      "gold_rank": 1,
+      "gold": {
+        "title": "European Union law",
+        "text": "Following the Nice Treaty, there was an attempt to reform the constitutional law of the European Union and make it more transparent; this would have also produced a single constitutional document. However, as a result of the referendum in France and the ..."
+      },
+      "top1": {
+        "title": "European Union law",
+        "text": "Following the Nice Treaty, there was an attempt to reform the constitutional law of the European Union and make it more transparent; this would have also produced a single constitutional document. However, as a result of the referendum in France and the ..."
+      },
+      "baseline_rank": 4
+    },
+    {
+      "question": "What certificate is often earned after graduating high school?",
+      "answers": [
+        "elementary school education certificate"
+      ],
+      "type": "what",
+      "overlap": 0.8,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Teacher",
+        "text": "There are many similarities and differences among teachers around the world. In almost all countries teachers are educated in a university or college. Governments may require certification by a recognized body before they can teach in a school. In many ..."
+      },
+      "top1": {
+        "title": "Teacher",
+        "text": "There are many similarities and differences among teachers around the world. In almost all countries teachers are educated in a university or college. Governments may require certification by a recognized body before they can teach in a school. In many ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Who was NASA's administrator?",
+      "answers": [
+        "James E. Webb"
+      ],
+      "type": "who",
+      "overlap": 1.0,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Apollo program",
+        "text": "In November 1960, John F. Kennedy was elected president after a campaign that promised American superiority over the Soviet Union in the fields of space exploration and missile defense. Up to the election of 1960, Kennedy had been speaking out against the ..."
+      },
+      "top1": {
+        "title": "Apollo program",
+        "text": "In November 1960, John F. Kennedy was elected president after a campaign that promised American superiority over the Soviet Union in the fields of space exploration and missile defense. Up to the election of 1960, Kennedy had been speaking out against the ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "Some people describe what between individuals or groups as imperialism or colonialism?",
+      "answers": [
+        "internal strife"
+      ],
+      "type": "what",
+      "overlap": 0.8,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Imperialism",
+        "text": "Some have described the internal strife between various people groups as a form of imperialism or colonialism. This internal form is distinct from informal U.S. imperialism in the form of political and financial hegemony. This internal form of imperialism is ..."
+      },
+      "top1": {
+        "title": "Imperialism",
+        "text": "Some have described the internal strife between various people groups as a form of imperialism or colonialism. This internal form is distinct from informal U.S. imperialism in the form of political and financial hegemony. This internal form of imperialism is ..."
+      },
+      "baseline_rank": 2
+    },
+    {
+      "question": "What type of practices did the Yuan reintroduce in government?",
+      "answers": [
+        "Confucian",
+        "Confucian governmental practices and examinations"
+      ],
+      "type": "what",
+      "overlap": 0.6,
+      "gold_rank": 1,
+      "gold": {
+        "title": "Yuan dynasty",
+        "text": "Western musical instruments were introduced to enrich Chinese performing arts. From this period dates the conversion to Islam, by Muslims of Central Asia, of growing numbers of Chinese in the northwest and southwest. Nestorianism and Roman Catholicism also ..."
+      },
+      "top1": {
+        "title": "Yuan dynasty",
+        "text": "Western musical instruments were introduced to enrich Chinese performing arts. From this period dates the conversion to Islam, by Muslims of Central Asia, of growing numbers of Chinese in the northwest and southwest. Nestorianism and Roman Catholicism also ..."
+      },
+      "baseline_rank": 2
+    }
+  ]
+}

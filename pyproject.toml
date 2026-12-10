@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rageval"
+version = "0.1.0"
+description = "Reproducible evaluation platform for RAG retrieval: BM25/dense/hybrid/LTR reranking on SQuAD, with significance testing, failure analysis, CI regression gates and a FastAPI service."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "lightgbm>=4.0", "pyyaml>=6",
+  "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
+
+[project.scripts]
+rageval = "rageval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rageval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E702", "B023", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"rageval/cli.py" = ["E702", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true

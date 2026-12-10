@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test:
+    name: Lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: squad-v1.1-${{ hashFiles('rageval/data.py') }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check rageval tests
+      - run: ruff format --check rageval tests
+      - run: mypy rageval
+      - run: python -m rageval download dev
+      - run: pytest -q
+
+  eval-gate:
+    name: Retrieval regression gate
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: squad-v1.1-${{ hashFiles('rageval/data.py') }}
+      - run: pip install -e .
+      - run: python -m rageval download dev train
+      - name: Run 2,000-question benchmark and compare with eval/baseline.json
+        run: python -m rageval gate configs/ci.yaml --baseline eval/baseline.json --tolerance 0.01 | tee gate.txt
+      - name: Job summary
+        if: always()
+        run: |
+          echo '### Retrieval regression gate' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat gate.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ci-eval-results, path: results/ci_experiments.json }
+
+  docker:
+    name: Docker build + smoke test
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t rageval .
+      - run: docker run -d -p 8000:8000 --name api rageval
+      - name: Wait for health
+        run: |
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && exit 0; sleep 2; done
+          docker logs api; exit 1
+      - name: Search smoke test
+        run: |
+          curl -sf -X POST localhost:8000/search -H 'content-type: application/json' \
+            -d '{"query":"Which NFL team represented the AFC at Super Bowl 50?","k":3}' | tee out.json
+          python3 -c "import json;h=json.load(open('out.json'))['hits'];assert h[0]['title']=='Super Bowl 50',h"

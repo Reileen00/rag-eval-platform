@@ -1,0 +1,20 @@
+# Fast regression gate for CI (~1-2 min on a GitHub runner).
+# 2,000 fixed dev questions against the full dev corpus; reranker trained on 5,000 train questions.
+dataset:
+  split: dev
+  subset: 2000
+  seed: 0
+baseline: bm25-tuned
+output: ci_experiments.json
+
+reranker_training:
+  split: train
+  queries: 5000
+  seed: 2
+  depth: 30
+
+experiments:
+  - name: bm25-tuned
+    retriever: {type: bm25, k1: 0.6, b: 0.6}
+  - name: bm25-ltr-rerank
+    rerank: true

@@ -1,0 +1,12 @@
+{
+  "bm25-tuned": {
+    "mrr@10": 0.8362,
+    "success@1": 0.768,
+    "success@5": 0.9285
+  },
+  "bm25-ltr-rerank": {
+    "mrr@10": 0.8426,
+    "success@1": 0.78,
+    "success@5": 0.9235
+  }
+}

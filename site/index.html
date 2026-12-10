@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Eval Platform · retrieval benchmark on SQuAD</title>
+<meta name="description" content="Reproducible retrieval benchmark for RAG: BM25, dense, hybrid and learning-to-rank reranking on 10,570 real SQuAD questions, with significance tests and failure analysis.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">RAG evaluation platform</p>
+  <h1>Which retrieval setup actually finds the right passage?</h1>
+  <p class="lede">I tested 11 retrieval setups on <strong id="nq">10,570</strong> real, human-written questions from
+    SQuAD v1.1. Each question searches the whole corpus of <strong id="np">2,067</strong> Wikipedia passages.
+    Every number on this page comes from <code>python -m rageval run configs/experiments.yaml</code>, and it
+    reports a 95% confidence interval and a significance test.</p>
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs">
+    <a href="#leaderboard">Leaderboard</a><a href="#slices">Where systems fail</a>
+    <a href="#demo">Live search</a><a href="#failures">Failure explorer</a><a href="#method">Method</a>
+    <a id="repo" href="https://github.com/Reileen00/rag-eval-platform">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="sub">MRR@10 with 95% bootstrap CI (2,000 resamples). Δ and p are against BM25 with default
+      parameters, using a paired randomisation test.</p>
+    <div id="chart" class="chart" role="img" aria-label="MRR@10 by system with confidence intervals"></div>
+    <div class="table-wrap"><table id="board"><thead></thead><tbody></tbody></table></div>
+    <p class="note">The window and sentence rows score the exact chunk containing the answer, which is a
+      stricter target than a whole paragraph. Use the <em>answer recall</em> column to compare them fairly.</p>
+  </section>
+
+  <section id="slices">
+    <h2>Where systems fail</h2>
+    <p class="sub">Success@1 by how many of the question's content words appear in its gold passage.
+      Lexical retrievers collapse when the question paraphrases the passage.</p>
+    <div class="table-wrap"><table id="overlap"></table></div>
+    <div class="callouts" id="callouts"></div>
+  </section>
+
+  <section id="demo">
+    <h2>Live search</h2>
+    <p class="sub">Tuned BM25 (k1=0.6, b=0.6) running <em>in your browser</em> over the same 2,067 passages.
+      The learned reranker runs server-side in the API.</p>
+    <form id="searchForm" class="search">
+      <input id="q" type="search" placeholder="Ask about any of 48 Wikipedia topics, e.g. When did Mongke Khan die?" autocomplete="off">
+      <button type="submit">Search</button>
+      <button type="button" id="rand" class="ghost">Random SQuAD question</button>
+    </form>
+    <div id="gold" class="gold" hidden></div>
+    <ol id="hits" class="hits"></ol>
+  </section>
+
+  <section id="failures">
+    <h2>Failure explorer</h2>
+    <p class="sub">A random sample of questions where the best system (BM25 + LambdaMART reranker) didn't rank
+      the gold passage first.</p>
+    <div class="filters"><label>Question type <select id="ftype"><option value="">all</option></select></label>
+      <span id="fcount" class="muted"></span></div>
+    <div id="flist" class="flist"></div>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <ul class="method">
+      <li><strong>Data.</strong> SQuAD v1.1 dev (Rajpurkar et al., 2016, CC BY-SA 4.0). It's downloaded at
+        runtime and verified by SHA-256. The train and dev splits cover different Wikipedia articles.</li>
+      <li><strong>No tuning on test.</strong> BM25's k1 and b were tuned on 3,000 <em>train</em> questions. The
+        reranker was trained on 20,000 <em>train</em> questions. Dev is only used for evaluation.</li>
+      <li><strong>Relevance is exact.</strong> A chunk counts as relevant only if it comes from the gold paragraph
+        and its character span contains the answer start. Answer recall uses the official SQuAD string normalisation.</li>
+      <li><strong>Statistics.</strong> Every metric is computed per question, then bootstrapped. Differences
+        between systems use a paired sign-flip test with 10,000 permutations.</li>
+      <li><strong>CI gate.</strong> Every push re-runs a 2,000-question benchmark on GitHub Actions. The build
+        fails if MRR, Success@1 or Success@5 drop by more than 1 point.</li>
+    </ul>
+    <p class="muted" id="meta"></p>
+  </section>
+</main>
+<footer class="wrap muted">Built with Python, NumPy, SciPy, scikit-learn, LightGBM and FastAPI. No external model
+  downloads. Data: SQuAD v1.1, CC BY-SA 4.0.</footer>
+<script src="app.js"></script>
+</body>
+</html>

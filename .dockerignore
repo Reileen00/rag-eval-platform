@@ -1,0 +1,10 @@
+.git
+data
+results/runs
+results/history
+site
+tests
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
